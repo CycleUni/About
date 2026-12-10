@@ -61,6 +61,12 @@ You can prove to the Account that you belong to a school. Verifying is your choi
 
 A student-ID photo and number are sensitive personal data; upload only what verification needs. We do not use them for anything other than verification.
 
+You can see your own data listed above, including the campus address, student number and request status, on the school page of the account center (backed by `GET /me/school`). The photo is deleted once a decision is made or you cancel, so it is not shown.
+
+### 2.6 Staff role data
+
+If you work for CycleUni (for example as a student-ID reviewer), the Account keeps your roles and their scope (everything, a region or a school), and who granted them and when. This data is held by the Account; a Product is only asked what role you hold in that Product. Granting and revoking are audit-logged.
+
 ---
 
 ---
@@ -83,10 +89,10 @@ Google user data is used **only** for sign-in and account data. It is not used f
 | Who | What they see |
 | --- | --- |
 | **The Product you sign in to** | Your account identifier, email, display name, given and family name, avatar, language, username and (with school sign-in) school code, student number and affiliation. A Product cannot see your password, passkeys or other Products' data |
-| **Recipients of school-verification data** | A Product receives only the fact that you were verified at a school in a region (school, method, verification and expiry time). A Product does **not** receive your student-ID photo, and does not receive your student number or campus address in ordinary verification lookups or notices; it may receive them only to show you your own verification status. How a Product uses these facts is described in its own privacy policy |
-| **Student-ID reviewers** | Platform administrators (a passkey sign-in is required in production) see, when reviewing, your student number, photo, declared school and past requests, and other accounts that used the same student number at the same school (to detect reuse). Every viewing of a photo is logged. [TO BE CONFIRMED: whether to authorize reviewers scoped to a region; the code currently allows platform administrators only] |
+| **Recipients of school-verification data** | A Product ordinarily receives only the fact that you were verified at a school in a region (school, method, verification and expiry time). **Bulk lookups (for example showing other people's badges) and event notifications do not carry your campus address or student number.** But when you open your own school screen inside a Product, that Product calls `getSchoolStatus` and may receive your campus address, student number and request status (only for you, and only in the Product you are using). **Your student-ID photo is never given to any Product.** How a Product uses this data is described in its own privacy policy |
+| **Student-ID reviewers** | Staff holding the student-ID reviewer role. Platform administrators can see every request; reviewers scoped to a region see only requests and photos in their own regions (a request outside their scope does not exist for them, and neither do your requests in other regions). When reviewing they see your student number, photo, declared school and past requests, and other accounts that used the same student number at the same school (to detect reuse). In production every staff member must sign in with a passkey, and every viewing of a photo is logged |
 | **Other users** | A Product may show other users your display name, username and avatar (not your email), depending on that Product's settings |
-| **Platform administrators** | Account data and audit records needed for operation and security |
+| **Platform administrators and other staff** | Account data and audit records needed for operation and security, limited by role and scope (for example support staff can look up and revoke school verifications and lock ordinary accounts; auditors are read-only and cannot see student-ID photos). Staff role data is held by the Account and audit-logged |
 
 ---
 
@@ -109,12 +115,13 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | Sessions | Up to 30 days; they expire after 7 days of inactivity |
 | One-time links (confirmation, reset) | Deleted once used or expired |
 | Pending accounts created by invitation and never signed in | Deleted after 14 days |
-| Audit records | 365 days, then deleted automatically |
+| Audit records (including photo views and staff role changes) | 365 days, then deleted automatically |
 | Mail delivery records (message ids used to avoid duplicates) | 7 days |
 | Self-registered accounts never confirmed and never signed in | Deleted after 14 days (with any school-verification data) |
 | Student-ID photos | Deleted as soon as the request is approved or rejected, or you cancel it; at most 30 days while pending, after which it is cancelled and the photo deleted; failed deletions are retried daily, and photos with no matching request are removed daily |
-| Student-ID request records (including the student number) | Approved: kept until the account is deleted (so one student number is approved for one account only); rejected or cancelled: deleted after 365 days |
-| School-verification records (including campus address and student number) | Kept while valid and while the account exists. Once a verification is inactive (you unbound it, it was revoked, or it expired and was not renewed), the campus address and student number are cleared after 90 days [TO BE CONFIRMED: 90 days is the intended rule; automatic clearing is not yet implemented in the code and must not take effect until it is; until then an inactive verification keeps its campus address, which also stops other accounts from verifying with that address] |
+| Student-ID request records (including the student number) | Approved: the record (status, times, reviewer) is kept, but the **student number only while your school verification still holds it**; once the verification has been inactive for 90 days the number is cleared (after that, the same number can be approved again, and reuse detection no longer works for a cleared number). Rejected or cancelled: the whole record, with its student number, is deleted after 365 days [TO BE CONFIRMED: whether to shorten how long the student number of a rejected or cancelled request is kept (currently 365 days)] |
+| School-verification records (including campus address and student number) | Kept while valid and while the account exists. Once a verification is inactive (you unbound it, it was revoked, or it expired and was not renewed) for 90 days, a daily job clears its campus address, student number and revocation reason; the record itself (school, method, times) stays for audit. After clearing, the campus address can be verified by another account, and an expired verification can no longer be renewed with the old address, only re-verified |
+| Campus-address confirmation links | Valid for 24 hours; deleted 1 day after expiry |
 | Your declared school | As long as the account exists |
 
 ---
@@ -124,7 +131,7 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 You can delete your account at any time in the account center (a recent sign-in is required). After deletion:
 
 - Your email, name, username, avatar, password, sign-in methods and passkeys are removed or anonymized immediately
-- Your school-verification data (declared school, campus address, student number, student-ID requests and any remaining student-ID photo) is deleted immediately; an approved student number is released with it
+- Your school-verification data (declared school, campus address, student number, student-ID requests and any remaining student-ID photo) is deleted immediately; an approved student number is released with it. Any staff roles you hold are removed as well
 - All devices are signed out
 - We notify the Products you used, and each handles your data in that Product under its own policy
 - For security and audit, necessary audit records are kept and no longer show data that identifies you [TO BE CONFIRMED]; school-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
@@ -138,8 +145,8 @@ If you signed in with Google, you can also revoke access at [myaccount.google.co
 - HTTPS everywhere
 - Passwords are stored as hashes; sensitive configuration such as client secrets is stored encrypted
 - Only a hash of the session credential is stored; sensitive actions (changing the password, adding or removing sign-in methods, deleting the account) need a recent sign-in
-- Repeated wrong passwords temporarily lock the account; administration is limited to platform administrators and requires a passkey
-- Student-ID photos are kept in private storage with no public address; only the administrator review endpoint can read them, responses are not cached, and Products cannot obtain them
+- Repeated wrong passwords temporarily lock the account; administration is limited to staff, authorized by role and region scope and checked on every request, and requires a passkey in production
+- Student-ID photos are kept in private storage with no public address; only the authorized review endpoint can read them (the reviewer's region scope is checked before the photo is read), every read is audit-logged, responses are not cached, and Products cannot obtain them
 - Access to data follows the principle of least privilege
 
 ---
