@@ -92,7 +92,9 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | Sessions | Up to 30 days; they expire after 7 days of inactivity |
 | One-time links (confirmation, reset) | Deleted once used or expired |
 | Pending accounts created by invitation and never signed in | Deleted after 14 days |
-| Audit records | [TO BE CONFIRMED: retention period] |
+| Audit records | 365 days, then deleted automatically |
+| Mail delivery records (message ids used to avoid duplicates) | 7 days |
+| Self-registered accounts never confirmed and never signed in | Deleted after 14 days |
 
 ---
 
