@@ -47,7 +47,21 @@ We **do not** access your Gmail, cloud storage, contacts, calendar or any other 
 
 ### 2.4 Email
 
-We send confirmation messages, password-reset messages and security notices from account@cycleuni.com, delivered through Mailjet; messages pass through its systems.
+We send confirmation messages, password-reset messages and security notices from account@cycleuni.com, delivered through Mailjet; messages pass through its systems. School-verification messages are sent the same way: the campus-address verification link goes to the campus address you provide, and student-ID decisions, revocations and expiry reminders go to your sign-in email.
+
+### 2.5 School-verification data
+
+You can prove to the Account that you belong to a school. Verifying is your choice, though a Product may require it before opening some features. We keep:
+
+| Item | Content |
+| --- | --- |
+| **Your declared school** | The school you chose in a region, and whether you have been asked or skipped the question |
+| **Campus-email verification** (by a campus-address link or a campus Google account) | The campus address, school, method, verification time, last renewal time and expiry time (valid for 2 years; a reminder is sent 30 days before expiry); if you unbind it or an administrator revokes it, the revocation time, reason and who did it |
+| **Student-ID verification** | The student number you enter, the photo of your student ID you upload, the school, request status (pending, approved, rejected, cancelled), rejection reason, reviewer and review time |
+
+A student-ID photo and number are sensitive personal data; upload only what verification needs. We do not use them for anything other than verification.
+
+---
 
 ---
 
@@ -58,6 +72,7 @@ We send confirmation messages, password-reset messages and security notices from
 3. To send confirmation, password-reset and security messages
 4. To keep things secure and detect and prevent abuse, fraud and unauthorized access
 5. To record which version of the terms you agreed to
+6. To verify that you belong to a school, send school-verification notices when you ask or before expiry, review student-ID requests and prevent one student number from being used by several accounts
 
 Google user data is used **only** for sign-in and account data. It is not used for advertising, is not sold, and is not used to train any AI or machine-learning model.
 
@@ -68,6 +83,8 @@ Google user data is used **only** for sign-in and account data. It is not used f
 | Who | What they see |
 | --- | --- |
 | **The Product you sign in to** | Your account identifier, email, display name, given and family name, avatar, language, username and (with school sign-in) school code, student number and affiliation. A Product cannot see your password, passkeys or other Products' data |
+| **Recipients of school-verification data** | A Product receives only the fact that you were verified at a school in a region (school, method, verification and expiry time). A Product does **not** receive your student-ID photo, and does not receive your student number or campus address in ordinary verification lookups or notices; it may receive them only to show you your own verification status. How a Product uses these facts is described in its own privacy policy |
+| **Student-ID reviewers** | Platform administrators (a passkey sign-in is required in production) see, when reviewing, your student number, photo, declared school and past requests, and other accounts that used the same student number at the same school (to detect reuse). Every viewing of a photo is logged. [TO BE CONFIRMED: whether to authorize reviewers scoped to a region; the code currently allows platform administrators only] |
 | **Other users** | A Product may show other users your display name, username and avatar (not your email), depending on that Product's settings |
 | **Platform administrators** | Account data and audit records needed for operation and security |
 
@@ -94,7 +111,11 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | Pending accounts created by invitation and never signed in | Deleted after 14 days |
 | Audit records | 365 days, then deleted automatically |
 | Mail delivery records (message ids used to avoid duplicates) | 7 days |
-| Self-registered accounts never confirmed and never signed in | Deleted after 14 days |
+| Self-registered accounts never confirmed and never signed in | Deleted after 14 days (with any school-verification data) |
+| Student-ID photos | Deleted as soon as the request is approved or rejected, or you cancel it; at most 30 days while pending, after which it is cancelled and the photo deleted; failed deletions are retried daily, and photos with no matching request are removed daily |
+| Student-ID request records (including the student number) | Approved: kept until the account is deleted (so one student number is approved for one account only); rejected or cancelled: deleted after 365 days |
+| School-verification records (including campus address and student number) | Kept while valid and while the account exists. Once a verification is inactive (you unbound it, it was revoked, or it expired and was not renewed), the campus address and student number are cleared after 90 days [TO BE CONFIRMED: 90 days is the intended rule; automatic clearing is not yet implemented in the code and must not take effect until it is; until then an inactive verification keeps its campus address, which also stops other accounts from verifying with that address] |
+| Your declared school | As long as the account exists |
 
 ---
 
@@ -103,9 +124,10 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 You can delete your account at any time in the account center (a recent sign-in is required). After deletion:
 
 - Your email, name, username, avatar, password, sign-in methods and passkeys are removed or anonymized immediately
+- Your school-verification data (declared school, campus address, student number, student-ID requests and any remaining student-ID photo) is deleted immediately; an approved student number is released with it
 - All devices are signed out
 - We notify the Products you used, and each handles your data in that Product under its own policy
-- For security and audit, necessary audit records are kept and no longer show data that identifies you [TO BE CONFIRMED]
+- For security and audit, necessary audit records are kept and no longer show data that identifies you [TO BE CONFIRMED]; school-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
 
 If you signed in with Google, you can also revoke access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 
@@ -117,6 +139,7 @@ If you signed in with Google, you can also revoke access at [myaccount.google.co
 - Passwords are stored as hashes; sensitive configuration such as client secrets is stored encrypted
 - Only a hash of the session credential is stored; sensitive actions (changing the password, adding or removing sign-in methods, deleting the account) need a recent sign-in
 - Repeated wrong passwords temporarily lock the account; administration is limited to platform administrators and requires a passkey
+- Student-ID photos are kept in private storage with no public address; only the administrator review endpoint can read them, responses are not cached, and Products cannot obtain them
 - Access to data follows the principle of least privilege
 
 ---

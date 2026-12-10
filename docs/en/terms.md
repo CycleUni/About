@@ -58,7 +58,9 @@ You agree not to:
 
 4.2 With school sign-in, your school provides your school account identifier, which may include a student number and your affiliation (for example, student or staff), so that Products can tell which school you belong to. Whether your school account can be used is up to the school.
 
-4.3 You can add or remove sign-in methods in the account center, but must keep at least one.
+4.3 You may choose to verify your school with the Account (campus email or student ID). You must provide a campus email, student number and student ID that are genuinely yours; if you use someone else's data or false data, we may refuse or revoke the verification. How the data is handled is described in the [Privacy Policy](/en/privacy).
+
+4.4 You can add or remove sign-in methods in the account center, but must keep at least one.
 
 ---
 
