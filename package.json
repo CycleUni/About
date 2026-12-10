@@ -1,0 +1,15 @@
+{
+  "name": "cycleuni-about",
+  "private": true,
+  "license": "PolyForm-Strict-1.0.0",
+  "devDependencies": {
+    "vitepress": "^2.0.0-alpha.18",
+    "wrangler": "^4.156.0"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "deploy": "vitepress build docs && wrangler deploy"
+  }
+}

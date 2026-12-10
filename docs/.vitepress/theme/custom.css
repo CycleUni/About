@@ -1,0 +1,627 @@
+/**
+ * UniCou Help Centre (VitePress) theme: the app's "Handout" direction.
+ * Tokens mirror UniCou app/lib/core/theme/tokens.dart and app_colors.dart.
+ *
+ * Warm paper, ink-coloured text, structure drawn with 1px lines instead of
+ * shadows. No shadows, no gradients, no pills. One blue-ink accent; brick red
+ * is reserved for "what is happening now" and the stamp; the brand's lighter
+ * brick only ever appears as the book spine of the mark.
+ */
+
+:root {
+  /* Handout palette — light */
+  --paper: #F7F5F0;
+  --card: #FFFFFF;
+  --raised: #FFFFFF;
+  --ink: #1F2933;
+  --ink-soft: #4A555F;
+  --muted: #647079;
+  --line: #D9D4CB;
+  --line-strong: #948A76;
+  --accent: #264A7A;
+  --accent-ink: #1B3659;
+  --accent-soft: #E6ECF4;
+  --on-accent: #FFFFFF;
+  --brick: #A34A2A;
+  --brick-soft: #FBEFE4;
+  --on-brick-soft: #7E3519;
+  --spine: #C9693E; /* BrandColors.brickDeep */
+
+  /* Semantic triples (colour / soft ground / text on ground) */
+  --success: #2E7D57;
+  --success-soft: #EBF5F0;
+  --on-success-soft: #1F5C3F;
+  --warning: #8C6B3F;
+  --warning-soft: #F5EEDF;
+  --on-warning-soft: #6B4F26;
+  --danger: #B3261E;
+  --danger-soft: #FBEAE8;
+  --on-danger-soft: #8C1C16;
+  --info: #3F5F8F;
+  --info-soft: #E8EEF6;
+  --on-info-soft: #2F4A73;
+
+  /* Course "book-spine pigments" (courseHues), used for card spines */
+  --hue-1: #2F6B4F; /* 墨綠 */
+  --hue-2: #9B3B3B; /* 絳紅 */
+  --hue-3: #3C5A8C; /* 靛藍 */
+  --hue-4: #A87A2A; /* 赭黃 */
+  --hue-5: #4A7A80; /* 青灰 */
+  --hue-6: #7A5A7E; /* 藕紫 */
+
+  /* AppRadius */
+  --radius-tag: 2px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-dialog: 12px;
+
+  --motion-base: 0.15s;
+
+  /* VitePress mappings — light */
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-soft);
+  --vp-c-text-3: var(--muted);
+  --vp-c-neutral: var(--ink);
+  --vp-c-neutral-inverse: var(--paper);
+
+  --vp-c-bg: var(--paper);
+  --vp-c-bg-alt: var(--paper);
+  --vp-c-bg-elv: var(--raised);
+  --vp-c-bg-soft: var(--card);
+
+  --vp-c-border: var(--line-strong);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-ink);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+
+  --vp-c-tip-1: var(--accent);
+  --vp-c-tip-2: var(--accent-ink);
+  --vp-c-tip-3: var(--accent);
+  --vp-c-tip-soft: var(--accent-soft);
+  --vp-c-note-1: var(--info);
+  --vp-c-note-2: var(--on-info-soft);
+  --vp-c-note-3: var(--info);
+  --vp-c-note-soft: var(--info-soft);
+  --vp-c-warning-1: var(--on-warning-soft);
+  --vp-c-warning-2: var(--warning);
+  --vp-c-warning-3: var(--warning);
+  --vp-c-warning-soft: var(--warning-soft);
+  --vp-c-danger-1: var(--on-danger-soft);
+  --vp-c-danger-2: var(--danger);
+  --vp-c-danger-3: var(--danger);
+  --vp-c-danger-soft: var(--danger-soft);
+  --vp-c-caution-1: var(--on-brick-soft);
+  --vp-c-caution-2: var(--brick);
+  --vp-c-caution-3: var(--brick);
+  --vp-c-caution-soft: var(--brick-soft);
+  --vp-c-success-1: var(--on-success-soft);
+  --vp-c-success-2: var(--success);
+  --vp-c-success-3: var(--success);
+  --vp-c-success-soft: var(--success-soft);
+
+  --vp-home-hero-name-color: var(--ink);
+  --vp-home-hero-name-background: transparent;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  --vp-button-brand-border: var(--accent);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-hover-border: var(--accent-ink);
+  --vp-button-brand-hover-text: var(--on-accent);
+  --vp-button-brand-hover-bg: var(--accent-ink);
+  --vp-button-brand-active-border: var(--accent-ink);
+  --vp-button-brand-active-text: var(--on-accent);
+  --vp-button-brand-active-bg: var(--accent-ink);
+
+  --vp-button-alt-border: var(--line-strong);
+  --vp-button-alt-text: var(--ink);
+  --vp-button-alt-bg: var(--card);
+  --vp-button-alt-hover-border: var(--ink-soft);
+  --vp-button-alt-hover-text: var(--ink);
+  --vp-button-alt-hover-bg: var(--card);
+  --vp-button-alt-active-border: var(--ink);
+  --vp-button-alt-active-text: var(--ink);
+  --vp-button-alt-active-bg: var(--accent-soft);
+
+  --vp-custom-block-info-border: var(--line);
+  --vp-custom-block-info-text: var(--ink);
+  --vp-custom-block-info-bg: var(--card);
+  --vp-custom-block-info-code-bg: var(--paper);
+  --vp-custom-block-tip-border: var(--line);
+  --vp-custom-block-tip-text: var(--ink);
+  --vp-custom-block-tip-bg: var(--accent-soft);
+  --vp-custom-block-tip-code-bg: var(--card);
+  --vp-custom-block-warning-border: var(--line);
+  --vp-custom-block-warning-text: var(--on-warning-soft);
+  --vp-custom-block-warning-bg: var(--warning-soft);
+  --vp-custom-block-warning-code-bg: var(--card);
+  --vp-custom-block-danger-border: var(--line);
+  --vp-custom-block-danger-text: var(--on-danger-soft);
+  --vp-custom-block-danger-bg: var(--danger-soft);
+  --vp-custom-block-danger-code-bg: var(--card);
+  --vp-custom-block-caution-border: var(--line);
+  --vp-custom-block-caution-text: var(--on-brick-soft);
+  --vp-custom-block-caution-bg: var(--brick-soft);
+  --vp-custom-block-caution-code-bg: var(--card);
+  --vp-custom-block-note-border: var(--line);
+  --vp-custom-block-note-text: var(--ink);
+  --vp-custom-block-note-bg: var(--card);
+  --vp-custom-block-note-code-bg: var(--paper);
+
+  --vp-code-color: var(--accent-ink);
+  --vp-code-bg: var(--accent-soft);
+  --vp-code-link-color: var(--accent);
+  --vp-code-link-hover-color: var(--accent-ink);
+  --vp-code-block-bg: var(--card);
+  --vp-code-block-color: var(--ink-soft);
+  --vp-code-block-divider-color: var(--line);
+
+  /* No shadows anywhere: structure comes from lines. */
+  --vp-shadow-1: none;
+  --vp-shadow-2: none;
+  --vp-shadow-3: 0 0 0 1px var(--line);
+  --vp-shadow-4: 0 0 0 1px var(--line);
+  --vp-shadow-5: 0 0 0 1px var(--line);
+
+  --vp-nav-bg-color: var(--paper);
+  --vp-nav-screen-bg-color: var(--paper);
+  --vp-sidebar-bg-color: var(--paper);
+  --vp-local-nav-bg-color: var(--paper);
+
+  --vp-local-search-bg: var(--paper);
+  --vp-local-search-result-bg: var(--card);
+  --vp-local-search-result-border: var(--line);
+  --vp-local-search-result-selected-bg: var(--card);
+  --vp-local-search-result-selected-border: var(--accent);
+  --vp-local-search-highlight-bg: var(--accent-soft);
+  --vp-local-search-highlight-text: var(--accent-ink);
+}
+
+.dark {
+  /* Handout palette — dark */
+  --paper: #181716;
+  --card: #262421;
+  --raised: #292723;
+  --ink: #EDE8DE;
+  --ink-soft: #C4BDB0;
+  --muted: #9B9488;
+  --line: #3B382E;
+  --line-strong: #787262;
+  --accent: #8FB0E8;
+  --accent-ink: #B5CBF0;
+  --accent-soft: #1D2735;
+  --on-accent: #181716;
+  --brick: #C97A54;
+  --brick-soft: #2E211A;
+  --on-brick-soft: #E8B79C;
+  --spine: #E08A5F; /* BrandColors.brickLight */
+
+  --success: #5FB08C;
+  --success-soft: #1E2D26;
+  --on-success-soft: #8FD0B2;
+  --warning: #C49A6C;
+  --warning-soft: #2B2419;
+  --on-warning-soft: #DDBB93;
+  --danger: #E8776F;
+  --danger-soft: #2E1C1A;
+  --on-danger-soft: #F2A29C;
+  --info: #93B0DC;
+  --info-soft: #1E2633;
+  --on-info-soft: #B8CDEB;
+
+  --hue-1: #598972;
+  --hue-2: #B36A6A;
+  --hue-3: #6B82A8;
+  --hue-4: #AF853B;
+  --hue-5: #5C878D;
+  --hue-6: #927895;
+}
+
+/* ==========================================================================
+   Typography: Noto Serif TC Bold headings over a Noto Sans TC body,
+   tabular figures everywhere (AppTypography).
+   ========================================================================== */
+
+/* The CJK web fonts are named only above 901px, so phones never download
+   ~1 MB of Noto even when a font service inlines the @font-face rules. */
+:root,
+[lang]:where(:lang(zh, ja)) {
+  --vp-font-family-base: -apple-system, 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --uc-font-heading: 'Songti TC', 'PMingLiU', Georgia, 'Times New Roman', serif;
+}
+
+@media (min-width: 901px) {
+  :root,
+  [lang]:where(:lang(zh, ja)) {
+    --vp-font-family-base: 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    --uc-font-heading: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, 'Times New Roman', serif;
+  }
+}
+
+body {
+  font-family: var(--vp-font-family-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.VPHero .name,
+.VPHero .text,
+.VPFeature .title,
+.VPNavBarTitle .title,
+.VPTeamPageTitle .title,
+.VPTeamPageSection .title,
+.VPTeamMembersItem .name,
+.NotFound .title {
+  font-family: var(--uc-font-heading);
+  font-weight: 700;
+}
+
+.VPNavBarTitle .title {
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.VPNavBarTitle .logo {
+  height: 26px;
+}
+
+/* ==========================================================================
+   Lines, not shadows
+   ========================================================================== */
+
+.VPNav,
+.VPNavBar,
+.VPNavBar.has-sidebar .content-body,
+.VPLocalNav {
+  box-shadow: none !important;
+}
+
+/* A hairline under the nav bar, as on a ruled sheet. */
+.VPNavBar .divider-line {
+  background-color: var(--line) !important;
+}
+
+/* Controls: 6px (AppRadius.button / input). No pills. */
+.VPButton,
+.VPButton.medium,
+.VPButton.big,
+.VPNavBarSearchButton,
+.DocSearch-Button,
+.VPLocalSearchBox .search-bar,
+.VPSwitch,
+input,
+select,
+textarea {
+  border-radius: var(--radius-control) !important;
+}
+
+.VPSwitch .check {
+  border-radius: 4px;
+}
+
+.VPButton {
+  border-width: 1px;
+  font-weight: 700;
+}
+
+/* Cards and floating surfaces */
+.VPFeature,
+.custom-block,
+.vp-doc div[class*='language-'],
+.VPTeamMembersItem {
+  border-radius: var(--radius-card) !important;
+}
+
+.VPMenu,
+.VPFlyout .menu,
+.VPLocalSearchBox .shell {
+  border-radius: var(--radius-dialog) !important;
+  border: 1px solid var(--line);
+  box-shadow: none !important;
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--line);
+}
+
+/* Custom blocks: a hairline box with a coloured left rule, like a margin note. */
+.custom-block {
+  border-width: 1px;
+  border-left-width: 3px;
+}
+
+.custom-block.tip { border-left-color: var(--accent); }
+.custom-block.info,
+.custom-block.note { border-left-color: var(--line-strong); }
+.custom-block.warning { border-left-color: var(--warning); }
+.custom-block.danger { border-left-color: var(--danger); }
+.custom-block.caution { border-left-color: var(--brick); }
+
+/* ==========================================================================
+   Home: a handout cover
+   ========================================================================== */
+
+.VPHero .name {
+  letter-spacing: 0.01em;
+}
+
+.VPHero .name .clip {
+  color: var(--ink);
+}
+
+.VPHero .text {
+  color: var(--accent);
+}
+
+.VPHero .tagline {
+  color: var(--ink-soft);
+}
+
+/* The mark's book spine under the tagline. */
+.VPHero .tagline::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 24px 0 0;
+  background-color: var(--spine);
+  border-radius: var(--radius-tag);
+}
+
+.VPHero.has-image .tagline::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 960px) {
+  .VPHero.has-image .tagline::after {
+    margin-left: 0;
+  }
+}
+
+.VPHero .image-container {
+  /* The app icon as a printed card: no glow, no gradient. */
+  filter: none;
+}
+
+.VPHero .image-src {
+  max-width: 168px;
+  max-height: 168px;
+}
+
+@media (min-width: 640px) {
+  .VPHero .image-src {
+    max-width: 216px;
+    max-height: 216px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHero .image-src {
+    max-width: 256px;
+    max-height: 256px;
+  }
+}
+
+/* Feature cards: a course card — white face, 1px line, a pigment spine on
+   the left. Hover changes only the edge (no lift, no shadow). */
+.VPFeature {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color var(--motion-base) ease;
+}
+
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background-color: var(--feature-spine, var(--accent));
+}
+
+.VPFeatures .item:nth-child(6n + 1) .VPFeature { --feature-spine: var(--hue-3); }
+.VPFeatures .item:nth-child(6n + 2) .VPFeature { --feature-spine: var(--hue-1); }
+.VPFeatures .item:nth-child(6n + 3) .VPFeature { --feature-spine: var(--hue-4); }
+.VPFeatures .item:nth-child(6n + 4) .VPFeature { --feature-spine: var(--hue-2); }
+.VPFeatures .item:nth-child(6n + 5) .VPFeature { --feature-spine: var(--hue-5); }
+.VPFeatures .item:nth-child(6n + 6) .VPFeature { --feature-spine: var(--hue-6); }
+
+a.VPFeature:hover,
+.VPFeature.link:hover {
+  border-color: var(--line-strong);
+}
+
+.VPFeature .icon {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.VPFeature .details {
+  color: var(--ink-soft);
+}
+
+/* Home body under the features: on paper, framed by a rule. */
+.VPHome .vp-doc {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+/* ==========================================================================
+   Documents
+   ========================================================================== */
+
+.vp-doc h1 {
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h2 {
+  border-top-color: var(--line);
+}
+
+.vp-doc a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--motion-base) ease;
+}
+
+.vp-doc a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: currentColor;
+}
+
+/* The pages put a `---` before every `##`, and the default theme already
+   rules a line above each h2, so sections were split by two lines. */
+.vp-doc hr:has(+ h2) {
+  display: none;
+}
+
+/* Tables: ruled rows on a white sheet, header in small caps weight. */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.vp-doc tr {
+  background-color: transparent !important;
+  border-top: 1px solid var(--line);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.vp-doc th {
+  background-color: var(--paper);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Blockquote: a margin note on a ruled edge. Used for dates. */
+.vp-doc blockquote {
+  border-left: 3px solid var(--line-strong);
+  color: var(--ink-soft);
+}
+
+/* Inline code: a square little tag (AppRadius.tag). */
+.vp-doc :not(pre) > code {
+  border-radius: var(--radius-tag);
+}
+
+/* Ordered steps get the accent numerals of a worksheet. */
+.vp-doc ol > li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Sidebar & nav
+   ========================================================================== */
+
+.VPSidebar {
+  border-right: 1px solid var(--line);
+}
+
+.VPSidebarItem.is-active > .item .link > .text {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-family: var(--uc-font-heading);
+}
+
+/* The current entry wears a short accent rule, like a tab in a binder. */
+.VPSidebarItem.is-active > .item > .indicator {
+  background-color: var(--accent);
+  width: 2px;
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active .text {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Team page
+   ========================================================================== */
+
+.VPTeamMembersItem {
+  background-color: var(--card) !important;
+  border: 1px solid var(--line);
+}
+
+.VPTeamMembersItem .avatar-img {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.VPTeamMembersItem .sp {
+  background-color: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   Embed mode (html.embed, set from ?embed in config.mts): inside the app's
+   web view the app's own title bar and back button do the navigating, so the
+   page is the document alone.
+   ========================================================================== */
+
+html.embed {
+  --vp-nav-height: 0px;
+}
+
+html.embed .VPNav,
+html.embed .VPLocalNav,
+html.embed .VPSidebar,
+html.embed .VPSkipLink,
+html.embed .VPDocFooter {
+  display: none !important;
+}
+
+html.embed .VPContent.has-sidebar {
+  padding-inline: 0;
+}
+
+/* ==========================================================================
+   Focus & motion
+   ========================================================================== */
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

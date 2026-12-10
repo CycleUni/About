@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // CycleUni's own documents (account terms and privacy) as a Worker with static assets (no script): the build lands in
+  // dist/about/, so a request for /about/x finds dist/about/x. /account/* belongs to the uniauth Worker, /about/* to this one.
+  "name": "cycleuni-about",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "npm run docs:build" },
+  "assets": {
+    "directory": "docs/.vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "cycleuni.com/about", "zone_name": "cycleuni.com" },
+    { "pattern": "cycleuni.com/about/*", "zone_name": "cycleuni.com" }
+  ]
+}
