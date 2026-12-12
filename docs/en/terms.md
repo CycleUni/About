@@ -100,4 +100,4 @@ We may revise these Terms. Revisions are announced at sign-in or in the account 
 
 9.1 These Terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the court of first instance for disputes arising from them. [TO BE CONFIRMED]
 
-9.2 For questions about these Terms, or to report an account-security problem, contact us through [GitHub](https://github.com/CycleUni). [TO BE CONFIRMED: dedicated contact mailbox]
+9.2 For questions about these Terms, or to report an account-security problem, email [support@cycleuni.com](mailto:support@cycleuni.com) or contact us through [GitHub](https://github.com/CycleUni).

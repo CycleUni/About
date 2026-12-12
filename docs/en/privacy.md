@@ -14,7 +14,7 @@ Data that the Products (UniBooks, UniCou and others) create and keep inside the 
 
 ## 1. Controller and Contact
 
-The Account is built and run by the **CycleUni team**. For any question or request about personal data, contact us through [GitHub](https://github.com/CycleUni). [TO BE CONFIRMED: dedicated contact mailbox]
+The Account is built and run by the **CycleUni team**. For any question or request about personal data, email [support@cycleuni.com](mailto:support@cycleuni.com) or contact us through [GitHub](https://github.com/CycleUni).
 
 ---
 
@@ -134,7 +134,7 @@ You can delete your account at any time in the account center (a recent sign-in 
 - Your school-verification data (declared school, campus address, student number, student-ID requests and any remaining student-ID photo) is deleted immediately; an approved student number is released with it. Any staff roles you hold are removed as well
 - All devices are signed out
 - We notify the Products you used, and each handles your data in that Product under its own policy
-- For security and audit, necessary audit records are kept and no longer show data that identifies you [TO BE CONFIRMED]; school-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
+- For security and audit, necessary audit records are kept for 365 days. They contain only your internal account id, the event type and the time, and no longer carry your email, name or similar data; but the account id is still the same id, so these records are not completely unlinkable to you. If your account was ever banned or suspended, the sanction record (type, reason category, start and end times) is also kept; deleting the account ends any sanction still in force, and the record is erased 2 years after deletion; the note shown to you and the internal note are cleared when the account is deleted [TO BE CONFIRMED: sanction retention period against applicable law]; school-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
 
 If you signed in with Google, you can also revoke access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
 

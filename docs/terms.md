@@ -100,4 +100,4 @@
 
 9.1 本條款以中華民國法律為準據法。因本條款所生之爭議，以臺灣臺北地方法院為第一審管轄法院。【待確認】
 
-9.2 對本條款有任何疑問，或要通報帳號安全問題，請透過 [GitHub](https://github.com/CycleUni) 與我們聯繫。【待確認：是否提供專用聯絡信箱】
+9.2 對本條款有任何疑問，或要通報帳號安全問題，請來信 [support@cycleuni.com](mailto:support@cycleuni.com)，或透過 [GitHub](https://github.com/CycleUni) 與我們聯繫。
