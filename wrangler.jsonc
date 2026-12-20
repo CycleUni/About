@@ -10,6 +10,9 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Pull-request builds run `wrangler preview`, which stops without this block (as in UniCou-About). Empty is enough: this
+  // Worker has no bindings, and the assets above are used for previews too.
+  "previews": {},
   "routes": [
     { "pattern": "cycleuni.com/about", "zone_name": "cycleuni.com" },
     { "pattern": "cycleuni.com/about/*", "zone_name": "cycleuni.com" }
