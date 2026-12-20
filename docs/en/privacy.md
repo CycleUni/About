@@ -4,7 +4,7 @@
 
 The CycleUni Account (the "Account") respects your privacy. This policy explains what data we collect for sign-in and account management, why, how we use and protect it, and what rights you have. It is written under Taiwan's Personal Data Protection Act (the "PDPA") and related rules.
 
-Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy.
+Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy. Analytics on the CycleUni website, cycleuni.com, is described in section 10A.
 
 ---
 
@@ -118,7 +118,7 @@ Google user data is used **only** for sign-in and account data. It is not used f
 
 We **do not sell, rent or transfer** your personal data. We share it only:
 
-1. **With service providers** needed to run the Account: Cloudflare (hosting, database, human verification) and Mailjet (email delivery)
+1. **With service providers** needed to run the Account: Cloudflare (hosting, database, human verification) and Mailjet (email delivery); visits to the CycleUni website are counted with Google Analytics (section 10A)
 2. **With the sign-in provider you choose**: when you sign in with Google, Apple or your school, that provider knows you signed in to the Account and handles it under its own policy
 3. **When the law requires**, by law or at the request of a judicial authority
 4. **With your consent**
@@ -189,6 +189,23 @@ Most data can be viewed, changed and deleted directly in the account center. For
 ## 10. Minors
 
 The Account is for adults. People under 18 need the consent of a legal guardian.
+
+---
+
+## 10A. Website Analytics (Google Analytics)
+
+This section covers only the home page and product pages of the CycleUni website, cycleuni.com (`/`, `/unibooks/`, `/unicou/` and their English versions). The account centre (`/account`) and the `/about` pages, where this policy is, do not use Google Analytics.
+
+We use **Google Analytics 4**, provided by Google, to count visits to the website: how many people visit, where they come from and which content is useful, so that we can improve the site.
+
+| Item | Details |
+| --- | --- |
+| **What is collected** | The pages you view and when, the referring address, your browser and device type, screen size, language setting, and an approximate region estimated from your IP address. Google Analytics 4 does not log or store your IP address |
+| **Cookies** | Google Analytics sets two cookies in your browser, `_ga` and `_ga_<ID>`, which use a random number to tell browsers apart. By default they last 2 years |
+| **Link to your account** | This data is not linked to your CycleUni account or to your data in UniBooks or UniCou |
+| **Processor** | Google LLC processes this data for us, and it may be stored outside Taiwan. For how Google handles it, see the [Google Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites) |
+| **Retention** | Event data in Google Analytics is kept as we have set it, for at most 14 months, and then deleted automatically |
+| **How to opt out** | Block or delete cookies in your browser, or install Google's [Google Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout). The website still works if you do |
 
 ---
 
