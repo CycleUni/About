@@ -11,4 +11,4 @@ npm run docs:build    # 建置
 npm run deploy        # 建置並 wrangler deploy
 ```
 
-**目前是草稿**：兩份文件開頭有「草稿」提示，標示【待確認】之處需補上或核對；正式生效前移除提示，並同步更新 UniAuth `platform_settings` 的 `terms.cycleuni` 版本，讓所有人重新同意。
+改了條款或隱私權聲明的內容時，更新文件開頭的「最後更新日期」，並在 UniAuth 工作人員後台發布新版本（`terms.cycleuni`），讓所有人重新同意。

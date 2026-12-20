@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 // CycleUni's documents, served at cycleuni.com/about (wrangler.jsonc routes). UniAuth's consent step reads terms and
 // privacy inside a frame with ?embed (the same mode as UniBooks-About and UniCou-About).
 const SITE_ORIGIN = 'https://cycleuni.com/about'
+const BRAND = 'https://cycleuni.com/account/brand/cycleuni/'
 
 // ?theme=light|dark is the app's own appearance: stored where VitePress keeps
 // the reader's choice (its dark-mode check reads it in a build) and applied at
@@ -71,6 +72,9 @@ export default defineConfig({
   outDir: '.vitepress/dist/about',
 
   head: [
+    // The CycleUni mark as the account site serves it (UniAuth copies it from the CycleUni-logo repo): one source, same origin.
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: BRAND + 'cycleuni-icon-transparent-light.svg', media: '(prefers-color-scheme: light)' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: BRAND + 'cycleuni-icon-transparent-dark.svg', media: '(prefers-color-scheme: dark)' }],
     ['meta', { name: 'theme-color', content: '#F7F5F0', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#181716', media: '(prefers-color-scheme: dark)' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -108,21 +112,68 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: { light: BRAND + 'cycleuni-icon-transparent-light.svg', dark: BRAND + 'cycleuni-icon-transparent-dark.svg', alt: '' },
     siteTitle: 'CycleUni',
     socialLinks: [{ icon: 'github', link: 'https://github.com/CycleUni' }],
     outline: { level: [2, 3] },
-    search: { provider: 'local' },
-    nav: items,
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: { buttonText: '搜尋文件', buttonAriaLabel: '搜尋文件' },
+              modal: {
+                displayDetails: '顯示詳細列表',
+                resetButtonTitle: '清除搜尋',
+                backButtonTitle: '關閉搜尋',
+                noResultsText: '無相關結果',
+                footer: { selectText: '選擇', navigateText: '切換', closeText: '關閉' }
+              }
+            }
+          }
+        }
+      }
+    },
     sidebar: { ...sidebarFor(items, ''), ...sidebarFor(itemsEn, '/en') }
   },
 
   locales: {
-    root: { label: '繁體中文', lang: 'zh-TW' },
+    root: {
+      label: '繁體中文',
+      lang: 'zh-TW',
+      themeConfig: {
+        nav: items,
+        outline: { level: [2, 3], label: '本頁內容' },
+        docFooter: { prev: '上一頁', next: '下一頁' },
+        footer: {
+          message:
+            '© 2026 CycleUni. All rights reserved.<br><a href="/about/privacy">隱私權聲明</a> · <a href="/about/terms">服務條款</a> · <a href="https://unibooks.app/about/">UniBooks</a> · <a href="https://unicou.app/about/">UniCou</a>'
+        },
+        notFound: { title: '找不到這一頁', quote: '網址可能打錯了，或這一頁已經移走。', linkLabel: '回到首頁', linkText: '回到首頁' },
+        returnToTopLabel: '回到頂部',
+        sidebarMenuLabel: '目錄',
+        darkModeSwitchLabel: '外觀',
+        lightModeSwitchTitle: '切換至亮色模式',
+        darkModeSwitchTitle: '切換至暗色模式',
+        langMenuLabel: '語言'
+      }
+    },
     en: {
       label: 'English',
-      lang: 'en',
+      lang: 'en-US',
       link: '/en/',
-      themeConfig: { nav: itemsEn }
+      title: 'CycleUni Account',
+      titleTemplate: ':title | CycleUni Account',
+      description: 'Terms of Service and Privacy Policy of the CycleUni Account',
+      themeConfig: {
+        nav: itemsEn,
+        footer: {
+          message:
+            '© 2026 CycleUni. All rights reserved.<br><a href="/about/en/privacy">Privacy Policy</a> · <a href="/about/en/terms">Terms of Service</a> · <a href="https://unibooks.app/about/en/">UniBooks</a> · <a href="https://unicou.app/about/en/">UniCou</a>'
+        },
+        notFound: { title: 'Page not found', quote: 'The address may be mistyped, or the page has moved.', linkLabel: 'Go home', linkText: 'Back to the home page' }
+      }
     }
   }
 })

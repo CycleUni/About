@@ -17,4 +17,13 @@ hero:
     - theme: alt
       text: Privacy Policy
       link: /en/privacy
+features:
+  - title: UniBooks
+    details: Taiwan's university textbook search and matching platform
+    link: https://unibooks.app/about/en/
+    linkText: UniBooks Help Center
+  - title: UniCou
+    details: Attendance, live questions and course management
+    link: https://unicou.app/about/en/
+    linkText: UniCou Help Center
 ---
