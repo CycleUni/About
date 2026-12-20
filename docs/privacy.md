@@ -4,7 +4,7 @@
 
 CycleUni 帳號（以下簡稱「本帳號」）重視你的隱私。本聲明說明我們為了登入與帳號管理蒐集哪些資料、為何蒐集、如何使用與保護，以及你可以行使哪些權利。本聲明依中華民國《個人資料保護法》（以下簡稱「個資法」）及相關法規訂定。
 
-各產品（UniBooks、UniCou 等）在產品內產生與保存的資料，由各產品的隱私權聲明說明。
+各產品（UniBooks、UniCou 等）在產品內產生與保存的資料，由各產品的隱私權聲明說明。官方網站 cycleuni.com 的瀏覽分析，見第十之一節。
 
 ---
 
@@ -118,7 +118,7 @@ Google 使用者資料**僅**用於登入與帳號資料，不會用於廣告、
 
 我們**不販售、出租或轉讓**你的個人資料。僅在以下情況分享：
 
-1. **服務供應商**：為營運所必需，包括 Cloudflare（主機、資料庫、人機驗證）、Mailjet（郵件寄送）
+1. **服務供應商**：為營運所必需，包括 Cloudflare（主機、資料庫、人機驗證）、Mailjet（郵件寄送）；官方網站的瀏覽統計使用 Google Analytics（見第十之一節）
 2. **你選擇的登入提供者**：你使用 Google、Apple 或學校登入時，該提供者會知道你登入了本帳號，依其政策處理
 3. **法律要求**：依法令或司法機關要求
 4. **經你同意**
@@ -189,6 +189,23 @@ Google 使用者資料**僅**用於登入與帳號資料，不會用於廣告、
 ## 十、未成年人
 
 本帳號供成年人使用。未滿 18 歲者，應經法定代理人同意後使用。
+
+---
+
+## 十之一、官方網站的瀏覽分析（Google Analytics）
+
+本節只適用於 CycleUni 官方網站 cycleuni.com 的首頁與產品介紹頁（`/`、`/unibooks/`、`/unicou/` 及其英文版）。帳號中心（`/account`）與本文件所在的 `/about` 頁面不使用 Google Analytics。
+
+我們使用 Google 提供的 **Google Analytics 4** 統計官方網站的瀏覽情形，以了解有多少人造訪、從哪裡來、哪些內容有用，並據此改善網站。
+
+| 項目 | 內容 |
+| --- | --- |
+| **蒐集的資料** | 你瀏覽的頁面與時間、來源網址、瀏覽器與裝置類型、螢幕大小、語言設定，以及由 IP 位址推估的大略地區。Google Analytics 4 不記錄也不保存你的 IP 位址 |
+| **Cookie** | Google Analytics 會在你的瀏覽器設定 `_ga` 與 `_ga_<編號>` 兩個 Cookie，以一組隨機編號分辨不同的瀏覽器，預設保存 2 年 |
+| **與帳號的關係** | 這些資料不會與你的 CycleUni 帳號，或你在 UniBooks、UniCou 的資料連結 |
+| **處理者** | Google LLC 代我們處理這些資料，資料可能存放在中華民國境外。Google 如何處理，見 [Google 隱私權政策](https://policies.google.com/privacy) 與 [Google 如何使用合作夥伴網站的資訊](https://policies.google.com/technologies/partner-sites) |
+| **保存期間** | Google Analytics 中的事件資料依我們的設定保存，最長 14 個月，之後自動刪除 |
+| **如何拒絕** | 你可以在瀏覽器封鎖或刪除 Cookie，或安裝 Google 提供的 [Google Analytics 停用外掛程式](https://tools.google.com/dlpage/gaoptout)。拒絕後官方網站仍可正常瀏覽 |
 
 ---
 
