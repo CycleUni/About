@@ -1,10 +1,6 @@
 # Terms of Service
 
-::: warning Draft
-This document is a draft and takes effect only once confirmed. Items marked [TO BE CONFIRMED] need to be filled in or checked.
-:::
-
-> Last updated: December 10, 2026 (draft)
+> Last updated: December 20, 2026
 
 Welcome to the CycleUni Account (the "Account"). The Account is the shared sign-in service of the CycleUni team: one account for UniBooks, UniCou and other CycleUni products (the "Products"). By creating or using the Account you confirm that you have read, understood and agree to be bound by these Terms and the [Privacy Policy](/en/privacy). If you do not agree, please do not use it.
 
@@ -84,7 +80,7 @@ The Account's code, interface, marks and design belong to the CycleUni team. You
 
 7.1 The Account is provided "as is". We work to keep it stable and secure but do not promise it will be uninterrupted or error-free; we are not responsible when you cannot sign in or receive mail because of the network or third-party services (for example Google, Apple, your school's sign-in system or an email service).
 
-7.2 To the fullest extent the law allows, we are not liable for indirect, incidental or consequential damage arising from using or being unable to use the Account. [TO BE CONFIRMED: liability cap and consumer-protection rules]
+7.2 To the fullest extent the law allows, we are not liable for indirect, incidental or consequential damage arising from using or being unable to use the Account.
 
 7.3 Disputes between you and a Product, other users or a school are handled under that Product's terms; the Account does not take part.
 
@@ -98,6 +94,6 @@ We may revise these Terms. Revisions are announced at sign-in or in the account 
 
 ## 9. Governing Law, Jurisdiction and Contact
 
-9.1 These Terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the court of first instance for disputes arising from them. [TO BE CONFIRMED]
+9.1 These Terms are governed by the laws of the Republic of China (Taiwan). The Taiwan Taipei District Court is the court of first instance for disputes arising from them.
 
 9.2 For questions about these Terms, or to report an account-security problem, email [support@cycleuni.com](mailto:support@cycleuni.com) or contact us through [GitHub](https://github.com/CycleUni).

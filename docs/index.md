@@ -17,4 +17,13 @@ hero:
     - theme: alt
       text: 隱私權聲明
       link: /privacy
+features:
+  - title: UniBooks
+    details: 台灣大專院校二手教科書 ISBN 搜尋與媒合平台
+    link: https://unibooks.app/about/
+    linkText: UniBooks 說明中心
+  - title: UniCou
+    details: 課堂點名、即時作答與課程管理
+    link: https://unicou.app/about/
+    linkText: UniCou 說明中心
 ---

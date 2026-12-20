@@ -1,10 +1,6 @@
 # Privacy Policy
 
-::: warning Draft
-This document is a draft and takes effect only once confirmed. Items marked [TO BE CONFIRMED] need to be filled in or checked.
-:::
-
-> Last updated: December 10, 2026 (draft)
+> Last updated: December 20, 2026
 
 The CycleUni Account (the "Account") respects your privacy. This policy explains what data we collect for sign-in and account management, why, how we use and protect it, and what rights you have. It is written under Taiwan's Personal Data Protection Act (the "PDPA") and related rules.
 
@@ -24,10 +20,10 @@ Under Article 8 of the PDPA, we give you the following information when we colle
 
 | Item | Content |
 | --- | --- |
-| **Collecting party** | The CycleUni team (who builds and runs the Account) [TO BE CONFIRMED: official name or registered entity] |
+| **Collecting party** | The CycleUni team (who builds and runs the Account) |
 | **Purposes** | (1) Account sign-in and identification; (2) school verification; (3) handling sanctions (locks, suspensions, bans) and appeals; (4) audit and security |
 | **Categories of personal data** | Email, name (display name, given and family name), school (your declared school and verification records), language preference, sanction records, audit records (carrying your internal account id); the full list is in section 2 |
-| **Period of use** | While the account exists, plus the retention periods in sections 6 and 7. Audit records: 365 days; sanction records: see section 6. [TO BE CONFIRMED: lawyer to confirm retention periods] |
+| **Period of use** | While the account exists, plus the retention periods in sections 6 and 7. Audit records: 365 days; sanction records: see section 6. |
 | **Area of use** | Data is held on systems of Cloudflare (hosting, database) and Mailjet (email), which may be located inside or outside the Republic of China (Taiwan) |
 | **Recipients** | Account staff (by role and scope), the Products you sign in to (UniBooks, UniCou), service providers (Cloudflare, Mailjet), and authorities entitled by law. What each can see is in section 4 |
 | **Method of use** | Stored electronically in databases, and searched, compared and displayed within the purposes above |
@@ -61,7 +57,7 @@ We **do not** access your Gmail, cloud storage, contacts, calendar or any other 
 ### 2.3 Devices and security data
 
 - Sessions: creation, last-used and expiry time, sign-in method, your device name (if any), browser information (User-Agent)
-- IP address: kept only as a hash, to prevent abuse and show suspicious sign-ins; the raw IP is not stored [TO BE CONFIRMED]
+- IP address: kept only as a hash in sign-in sessions and audit records. The hash key changes every week, so it can only link abuse or security events within the same week; it cannot follow you across weeks or be turned back into the IP. The raw IP is not stored
 - Audit records: security events such as sign-in, failed sign-in, password and sign-in-method changes, locking, merging and deletion; each record carries your internal account id
 - Sanction records: if your account is locked, suspended or banned for a security concern or a breach of the rules, we record the sanction type, reason category, the note shown to you, start and end times, and an internal note readable only by authorized staff
 - Human verification: sign-up, sign-in and forgot-password go through Cloudflare Turnstile, and Cloudflare may process your IP address and browser signals for this
@@ -139,10 +135,10 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | Pending accounts created by invitation and never signed in | Deleted after 14 days |
 | Audit records (including photo views and staff role changes; they carry your internal account id) | 365 days, then deleted automatically; deleting the account does not delete them earlier |
 | Mail delivery records (message ids used to avoid duplicates) | 7 days |
-| Sanction records (type, reason category, note shown to you, start and end times, internal note) | While the account exists: kept for 2 years after the sanction ends (lifted or expired); a permanent ban with no end date is reviewed by staff at least every 2 years for whether it still needs to be kept. After the account is deleted: only the sanction skeleton (type, reason category, dates) is kept, and it is erased 1 year after the later of account deletion and the end of the sanction; free text (the note shown to you and the internal note) is cleared at deletion. Purpose: handling appeals and judging repeated breaches [TO BE CONFIRMED: lawyer to confirm retention periods] |
+| Sanction records (type, reason category, note shown to you, start and end times, internal note) | While the account exists: kept for 2 years after the sanction ends (lifted or expired); a permanent ban with no end date is reviewed by staff at least every 2 years for whether it still needs to be kept. After the account is deleted: only the sanction skeleton (type, reason category, dates) is kept, and it is erased 1 year after the later of account deletion and the end of the sanction; free text (the note shown to you and the internal note) is cleared at deletion. Purpose: handling appeals and judging repeated breaches |
 | Self-registered accounts never confirmed and never signed in | Deleted after 14 days (with any school-verification data) |
 | Student-ID photos | Deleted as soon as the request is approved or rejected, or you cancel it; at most 30 days while pending, after which it is cancelled and the photo deleted; failed deletions are retried daily, and photos with no matching request are removed daily |
-| Student-ID request records (including the student number) | Approved: the record (status, times, reviewer) is kept, but the **student number only while your school verification still holds it**; once the verification has been inactive for 90 days the number is cleared (after that, the same number can be approved again, and reuse detection no longer works for a cleared number). Rejected or cancelled: the whole record, with its student number, is deleted after 365 days [TO BE CONFIRMED: whether to shorten how long the student number of a rejected or cancelled request is kept (currently 365 days)] |
+| Student-ID request records (including the student number) | Approved: the record (status, times, reviewer) is kept, but the **student number only while your school verification still holds it**; once the verification has been inactive for 90 days the number is cleared (after that, the same number can be approved again, and reuse detection no longer works for a cleared number). Rejected or cancelled: the whole record, with its student number, is deleted after 365 days |
 | School-verification records (including campus address and student number) | Kept while valid and while the account exists. Once a verification is inactive (you unbound it, it was revoked, or it expired and was not renewed) for 90 days, a daily job clears its campus address, student number and revocation reason; the record itself (school, method, times) stays for audit. After clearing, the campus address can be verified by another account, and an expired verification can no longer be renewed with the old address, only re-verified |
 | Campus-address confirmation links | Valid for 24 hours; deleted 1 day after expiry |
 | Your declared school | As long as the account exists |
@@ -158,7 +154,7 @@ You can delete your account at any time in the account center (a recent sign-in 
 - All devices are signed out
 - We notify the Products you used, and each handles your data in that Product under its own policy
 - For security and audit, necessary audit records are kept for 365 days. They contain only your internal account id, the event type and the time, and no longer carry your email, name or similar data; but the account id is still the same id, so these records **are still personal data**, not anonymous, and not completely unlinkable to you
-- If your account was ever locked, suspended or banned, the sanction skeleton (type, reason category, start and end dates) is kept: deleting the account ends any sanction still in force, and the skeleton is erased 1 year after the later of account deletion and the end of the sanction; free text such as the note shown to you and the internal note is cleared when the account is deleted. These retained records are also still personal data [TO BE CONFIRMED: lawyer to confirm retention periods]
+- If your account was ever locked, suspended or banned, the sanction skeleton (type, reason category, start and end dates) is kept: deleting the account ends any sanction still in force, and the skeleton is erased 1 year after the later of account deletion and the end of the sanction; free text such as the note shown to you and the internal note is cleared when the account is deleted. These retained records are also still personal data
 - School-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
 
 If you signed in with Google, you can also revoke access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
