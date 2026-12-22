@@ -1,10 +1,10 @@
 # 隱私權聲明
 
-> 最後更新日期：2026 年 12 月 20 日
+> 最後更新日期：2026 年 12 月 22 日
 
 CycleUni 帳號（以下簡稱「本帳號」）重視你的隱私。本聲明說明我們為了登入與帳號管理蒐集哪些資料、為何蒐集、如何使用與保護，以及你可以行使哪些權利。本聲明依中華民國《個人資料保護法》（以下簡稱「個資法」）及相關法規訂定。
 
-各產品（UniBooks、UniCou 等）在產品內產生與保存的資料，由各產品的隱私權聲明說明。官方網站 cycleuni.com 的瀏覽分析，見第十之一節。
+各產品（UniBooks、UniCou 等）在產品內產生與保存的資料，由各產品的隱私權聲明說明。官方網站 cycleuni.com 的瀏覽分析與流量統計，見第十之一節與第十之二節。
 
 ---
 
@@ -118,7 +118,7 @@ Google 使用者資料**僅**用於登入與帳號資料，不會用於廣告、
 
 我們**不販售、出租或轉讓**你的個人資料。僅在以下情況分享：
 
-1. **服務供應商**：為營運所必需，包括 Cloudflare（主機、資料庫、人機驗證）、Mailjet（郵件寄送）；官方網站的瀏覽統計使用 Google Analytics（見第十之一節）
+1. **服務供應商**：為營運所必需，包括 Cloudflare（主機、資料庫、人機驗證）、Mailjet（郵件寄送）；官方網站的瀏覽統計使用 Google Analytics（見第十之一節）與 Cloudflare Web Analytics（見第十之二節）
 2. **你選擇的登入提供者**：你使用 Google、Apple 或學校登入時，該提供者會知道你登入了本帳號，依其政策處理
 3. **法律要求**：依法令或司法機關要求
 4. **經你同意**
@@ -206,6 +206,23 @@ Google 使用者資料**僅**用於登入與帳號資料，不會用於廣告、
 | **處理者** | Google LLC 代我們處理這些資料，資料可能存放在中華民國境外。Google 如何處理，見 [Google 隱私權政策](https://policies.google.com/privacy) 與 [Google 如何使用合作夥伴網站的資訊](https://policies.google.com/technologies/partner-sites) |
 | **保存期間** | Google Analytics 中的事件資料依我們的設定保存，最長 14 個月，之後自動刪除 |
 | **如何拒絕** | 你可以在瀏覽器封鎖或刪除 Cookie，或安裝 Google 提供的 [Google Analytics 停用外掛程式](https://tools.google.com/dlpage/gaoptout)。拒絕後官方網站仍可正常瀏覽 |
+
+---
+
+## 十之二、網站流量統計（Cloudflare Web Analytics）
+
+本節適用於 CycleUni 官方網站 cycleuni.com 的所有頁面，以及本文件所在的 `/about` 頁面。你在登入或同意畫面中閱讀服務條款與本聲明時，顯示的也是 `/about` 頁面。帳號中心（`/account`）的頁面不使用 Cloudflare Web Analytics。
+
+我們使用 Cloudflare 提供的 **Cloudflare Web Analytics** 統計頁面的瀏覽次數與載入速度，以了解哪些頁面有人看、開啟得順不順，並據此改善網站。
+
+| 項目 | 內容 |
+| --- | --- |
+| **蒐集的資料** | 你瀏覽的頁面與時間、來源網址、所在的國家或地區、裝置類型、瀏覽器與作業系統、頁面載入與顯示的速度、瀏覽器的記憶體用量，以及每次載入頁面時產生的編號。傳送這些資料時，Cloudflare 會收到你的 IP 位址；依 Cloudflare 的說明，IP 位址在最近的資料中心即捨棄，不存入其核心資料庫或紀錄 |
+| **Cookie** | Cloudflare Web Analytics 不使用 Cookie，不在你的瀏覽器儲存資料，也不讀取瀏覽器儲存的資料 |
+| **與帳號的關係** | 這些資料不會與你的 CycleUni 帳號，或你在 UniBooks、UniCou 的資料連結 |
+| **處理者** | Cloudflare, Inc. 代我們處理這些資料，資料可能存放在中華民國境外。Cloudflare 如何處理，見 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/) 與 [Cloudflare 對這項統計的說明](https://developers.cloudflare.com/speed/observatory/rum-beacon/)（英文） |
+| **保存期間** | 依 Cloudflare 的說明，完整的資料保留 7 天，之後縮減為約一成的樣本；我們可以查看過去 6 個月的資料 |
+| **如何拒絕** | 你可以用瀏覽器的內容封鎖工具封鎖 `static.cloudflareinsights.com`。封鎖後網站仍可正常瀏覽 |
 
 ---
 
