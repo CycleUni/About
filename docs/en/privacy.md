@@ -1,10 +1,10 @@
 # Privacy Policy
 
-> Last updated: December 22, 2026
+> Last updated: December 24, 2026
 
 The CycleUni Account (the "Account") respects your privacy. This policy explains what data we collect for sign-in and account management, why, how we use and protect it, and what rights you have. It is written under Taiwan's Personal Data Protection Act (the "PDPA") and related rules.
 
-Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy. Analytics and traffic statistics on the CycleUni website, cycleuni.com, are described in sections 10A and 10B.
+Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy. Analytics on the CycleUni website, cycleuni.com, and traffic statistics on the website and in the account centre are described in sections 10A and 10B.
 
 ---
 
@@ -118,7 +118,7 @@ Google user data is used **only** for sign-in and account data. It is not used f
 
 We **do not sell, rent or transfer** your personal data. We share it only:
 
-1. **With service providers** needed to run the Account: Cloudflare (hosting, database, human verification) and Mailjet (email delivery); visits to the CycleUni website are counted with Google Analytics (section 10A) and Cloudflare Web Analytics (section 10B)
+1. **With service providers** needed to run the Account: Cloudflare (hosting, database, human verification) and Mailjet (email delivery); visits to the CycleUni website are counted with Google Analytics (section 10A), and visits to the website and the account centre with Cloudflare Web Analytics (section 10B)
 2. **With the sign-in provider you choose**: when you sign in with Google, Apple or your school, that provider knows you signed in to the Account and handles it under its own policy
 3. **When the law requires**, by law or at the request of a judicial authority
 4. **With your consent**
@@ -211,13 +211,14 @@ We use **Google Analytics 4**, provided by Google, to count visits to the websit
 
 ## 10B. Website Traffic Statistics (Cloudflare Web Analytics)
 
-This section covers every page of the CycleUni website, cycleuni.com, and the `/about` pages, where this policy is. When you read the terms and this policy inside a sign-in or consent screen, what you see is also an `/about` page. The pages of the account centre (`/account`) do not use Cloudflare Web Analytics.
+This section covers every page of the CycleUni website, cycleuni.com, and the `/about` pages, where this policy is. When you read the terms and this policy inside a sign-in or consent screen, what you see is also an `/about` page. This section also covers the pages of the account centre (`/account`), including sign-in, registration and account settings; the staff console (`/account/admin`) does not use Cloudflare Web Analytics.
 
 We use **Cloudflare Web Analytics**, provided by Cloudflare, to count page views and measure how fast pages load, so that we know which pages are read and whether they open smoothly, and can improve the site.
 
 | Item | Details |
 | --- | --- |
 | **What is collected** | The pages you view and when, the referring address, your country or region, your device type, browser and operating system, how fast the page loads and appears, your browser's memory use, and an ID generated each time a page loads. Cloudflare receives your IP address when this data is sent; according to Cloudflare, it discards the IP address at the nearest data centre and does not store it in its core databases or logs |
+| **Page addresses** | Only the path of the address, without anything after `?` or `#`, so the codes in emailed links and the parameters of a sign-in are not sent; nor are the email address and password you type |
 | **Cookies** | Cloudflare Web Analytics does not use cookies, does not store data in your browser and does not read data stored there |
 | **Link to your account** | This data is not linked to your CycleUni account or to your data in UniBooks or UniCou |
 | **Processor** | Cloudflare, Inc. processes this data for us, and it may be stored outside Taiwan. For how Cloudflare handles it, see the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) and [Cloudflare's description of this measurement](https://developers.cloudflare.com/speed/observatory/rum-beacon/) |
