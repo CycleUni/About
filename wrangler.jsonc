@@ -14,7 +14,8 @@
   // Worker has no bindings, and the assets above are used for previews too.
   "previews": {},
   "routes": [
-    { "pattern": "cycleuni.com/about", "zone_name": "cycleuni.com" },
-    { "pattern": "cycleuni.com/about/*", "zone_name": "cycleuni.com" }
+    // No slash before the "*": a route is matched with the query, so "/about"
+    // and "/about/*" both miss /about?x=1 and the official website answers it with a 404.
+    { "pattern": "cycleuni.com/about*", "zone_name": "cycleuni.com" }
   ]
 }
