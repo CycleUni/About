@@ -1,6 +1,6 @@
 # Terms of Service
 
-> Last updated: December 20, 2026
+> Last updated: December 25, 2026
 
 Welcome to the CycleUni Account (the "Account"). The Account is the shared sign-in service of the CycleUni team: one account for UniBooks, UniCou and other CycleUni products (the "Products"). By creating or using the Account you confirm that you have read, understood and agree to be bound by these Terms and the [Privacy Policy](/en/privacy). If you do not agree, please do not use it.
 
@@ -22,7 +22,7 @@ Each Product has its own terms and privacy policy for the use of that Product, a
 
 2.1 You must be at least 18. Anyone under 18 needs the consent of a legal guardian.
 
-2.2 Give a real, correct email address and keep it able to receive mail. We send confirmation messages, password-reset messages and security notices from account@cycleuni.com.
+2.2 Give a real, correct email address and keep it able to receive mail. We send confirmation messages, password-reset messages and security notices from services@cycleuni.com.
 
 2.3 One account per person is the rule. You may not use someone else's account, email or identity, or transfer, rent or lend your account.
 
@@ -32,7 +32,7 @@ Each Product has its own terms and privacy policy for the use of that Product, a
 
 2.6 If one person holds two accounts, they can be merged in the account center after proving both sign-in methods. A merge moves Product data to the account that is kept; a Product may refuse a merge under its rules (for example, when the two accounts already have a transaction between them), in which case both accounts stay as they are.
 
-2.7 A Product (for example, a teacher) may pre-create a pending account from your email. If you do not sign in to it within 14 days, it is deleted together with the related data.
+2.7 A Product (for example, a teacher) may pre-create a pending account from your email. If you do not sign in to it in time, it is deleted together with the related data. The Product sets the period: in UniCou it is 90 days, extended automatically while the course is still taking attendance or opening questions.
 
 ---
 
