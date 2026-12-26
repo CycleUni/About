@@ -1,8 +1,8 @@
 # Terms of Service
 
-> Last updated: December 25, 2026
+> Last updated: December 26, 2026
 
-Welcome to the CycleUni Account (the "Account"). The Account is the shared sign-in service of the CycleUni team: one account for UniBooks, UniCou and other CycleUni products (the "Products"). By creating or using the Account you confirm that you have read, understood and agree to be bound by these Terms and the [Privacy Policy](/en/privacy). If you do not agree, please do not use it.
+Welcome to the CycleUni Account (the "Account"). The Account is the shared sign-in service of the CycleUni team: one account to sign in to the CycleUni products that support it (the "Products"). By creating or using the Account you confirm that you have read, understood and agree to be bound by these Terms and the [Privacy Policy](/en/privacy). If you do not agree, please do not use it.
 
 Each Product has its own terms and privacy policy for the use of that Product, and you need to agree to a Product's terms before using it. These Terms cover the Account itself.
 
