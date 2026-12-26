@@ -8,7 +8,7 @@ head:
 
 hero:
   name: "CycleUni Account"
-  text: "One account for UniBooks and UniCou"
+  text: "The account you use to sign in to UniCou"
   tagline: "Terms of Service and Privacy Policy of the account"
   actions:
     - theme: brand
@@ -19,7 +19,7 @@ hero:
       link: /en/privacy
 features:
   - title: UniBooks
-    details: Taiwan's university textbook search and matching platform
+    details: Taiwan's university textbook search and matching platform, currently with its own accounts
     link: https://unibooks.app/about/en/
     linkText: UniBooks Help Center
   - title: UniCou
