@@ -8,7 +8,7 @@ head:
 
 hero:
   name: "CycleUni 帳號"
-  text: "一個帳號，登入 UniBooks 與 UniCou"
+  text: "用來登入 UniCou 的帳號"
   tagline: "帳號的服務條款與隱私權聲明"
   actions:
     - theme: brand
@@ -19,7 +19,7 @@ hero:
       link: /privacy
 features:
   - title: UniBooks
-    details: 台灣大專院校二手教科書 ISBN 搜尋與媒合平台
+    details: 台灣大專院校二手教科書 ISBN 搜尋與媒合平台，目前使用另外的帳號
     link: https://unibooks.app/about/
     linkText: UniBooks 說明中心
   - title: UniCou
