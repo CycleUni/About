@@ -26,7 +26,7 @@ features:
     target: _self
     linkText: Account centre
   - title: UniBooks
-    details: Taiwan's university textbook search and matching platform, currently with its own accounts
+    details: Taiwan's second-hand university textbook search and matching platform, currently with its own accounts
     link: https://unibooks.app/about/en/
     linkText: UniBooks help centre
   - title: UniCou
