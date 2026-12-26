@@ -1,10 +1,10 @@
 # Privacy Policy
 
-> Last updated: December 24, 2026
+> Last updated: December 25, 2026
 
 The CycleUni Account (the "Account") respects your privacy. This policy explains what data we collect for sign-in and account management, why, how we use and protect it, and what rights you have. It is written under Taiwan's Personal Data Protection Act (the "PDPA") and related rules.
 
-Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy. Analytics on the CycleUni website, cycleuni.com, and traffic statistics on the website and in the account centre are described in sections 10A and 10B.
+UniCou is currently the Product that uses the Account to sign in; UniBooks currently uses a separate account. Data that the Products (UniBooks, UniCou and others) create and keep inside the Product is described in each Product's own privacy policy. Analytics on the CycleUni website, cycleuni.com, and traffic statistics on the website and in the account centre are described in sections 10A and 10B.
 
 ---
 
@@ -23,9 +23,9 @@ Under Article 8 of the PDPA, we give you the following information when we colle
 | **Collecting party** | The CycleUni team (who builds and runs the Account) |
 | **Purposes** | (1) Account sign-in and identification; (2) school verification; (3) handling sanctions (locks, suspensions, bans) and appeals; (4) audit and security |
 | **Categories of personal data** | Email, name (display name, given and family name), school (your declared school and verification records), language preference, sanction records, audit records (carrying your internal account id); the full list is in section 2 |
-| **Period of use** | While the account exists, plus the retention periods in sections 6 and 7. Audit records: 365 days; sanction records: see section 6. |
-| **Area of use** | Data is held on systems of Cloudflare (hosting, database) and Mailjet (email), which may be located inside or outside the Republic of China (Taiwan) |
-| **Recipients** | Account staff (by role and scope), the Products you sign in to (UniBooks, UniCou), service providers (Cloudflare, Mailjet), and authorities entitled by law. What each can see is in section 4 |
+| **Period of use** | While the account exists, plus the retention periods in sections 6 and 7. Audit records: 365 days (failed sign-ins: 30 days); sanction records: see section 6. |
+| **Area of use** | The database is hosted by Neon, whose data centres are outside the Republic of China (Taiwan); student-ID photos and server logs are held by Cloudflare and email passes through Mailjet, whose systems may be located inside or outside the Republic of China (Taiwan) |
+| **Recipients** | Account staff (by role and scope), the Products you sign in to (currently UniCou), service providers (Neon, Cloudflare, Mailjet and others, see section 5), and authorities entitled by law. What each can see is in section 4 |
 | **Method of use** | Stored electronically in databases, and searched, compared and displayed within the purposes above |
 | **Your rights and how to use them** | Under Article 3 of the PDPA you may ask to inquire about or review your data, ask for a copy, ask to add to or correct it, ask us to stop collecting, processing or using it, and ask to delete it. Email [support@cycleuni.com](mailto:support@cycleuni.com) (for UniBooks requests, support@unibooks.app; for UniCou requests, support@unicou.app). We reply to access and copy requests within 15 days, and to correction, stop and deletion requests within 30 days. Where needed, each period may be extended by the same length, and we will tell you the reason in writing. See section 9 |
 | **Effect of not providing data** | You may decline, but without the data needed to sign in, such as your email, we cannot create an account and you cannot use the Account to sign in to the Products. Without school-verification data you can still use the account, but not features a Product opens only after verification |
@@ -57,14 +57,16 @@ We **do not** access your Gmail, cloud storage, contacts, calendar or any other 
 ### 2.3 Devices and security data
 
 - Sessions: creation, last-used and expiry time, sign-in method, your device name (if any), browser information (User-Agent)
-- IP address: kept only as a hash in sign-in sessions and audit records. The hash key changes every week, so it can only link abuse or security events within the same week; it cannot follow you across weeks or be turned back into the IP. The raw IP is not stored
+- IP address: sign-in sessions and audit records keep only a hash of it. The hash key changes every week, so it can only link abuse or security events within the same week; it cannot follow you across weeks or be turned back into the IP. The raw IP address is kept only for a short time, in the two items below
+- Abuse-prevention counters: when you sign up, ask to reset your password or enter a wrong password, we count attempts by email or IP address to limit mail and sign-in attempts, and keep the counters for at most 24 hours
+- Server logs: the time, address, result, browser information and IP address of requests that reach the Account's servers, and error messages (which may contain data being processed at the time, such as an email address), held by Cloudflare for at most 7 days
 - Audit records: security events such as sign-in, failed sign-in, password and sign-in-method changes, locking, merging and deletion; each record carries your internal account id
 - Sanction records: if your account is locked, suspended or banned for a security concern or a breach of the rules, we record the sanction type, reason category, the note shown to you, start and end times, and an internal note readable only by authorized staff
 - Human verification: sign-up, sign-in and forgot-password go through Cloudflare Turnstile, and Cloudflare may process your IP address and browser signals for this
 
 ### 2.4 Email
 
-We send confirmation messages, password-reset messages and security notices from account@cycleuni.com, delivered through Mailjet; messages pass through its systems. School-verification messages are sent the same way: the campus-address verification link goes to the campus address you provide, and student-ID decisions, revocations and expiry reminders go to your sign-in email.
+We send confirmation messages, password-reset messages and security notices from services@cycleuni.com, delivered through Mailjet; messages pass through its systems. School-verification messages are sent the same way: the campus-address verification link goes to the campus address you provide, and student-ID decisions, revocations and expiry reminders go to your sign-in email.
 
 ### 2.5 School-verification data
 
@@ -106,9 +108,9 @@ Google user data is used **only** for sign-in and account data. It is not used f
 
 | Who | What they see |
 | --- | --- |
-| **The Product you sign in to** | At sign-in: your account identifier, email, display name, given and family name, avatar, language, username and (with school sign-in) school code and affiliation. What stays in sync afterwards is only the account and sanction state (whether you are locked, suspended or banned, the sanction type, reason category, the note shown to you, end time and appeal contact), the document versions you hold, and school-verification status. The student number and campus address are not provided through standing sync or event notices, and **neither are internal notes, your password, passkeys or other Products' data**. How a Product uses this data is in its own privacy policy |
+| **The Product you sign in to** | At sign-in: your account identifier, email, display name, given and family name, avatar, language, username, how and when you signed in, whether the account has a password and (with school sign-in) school code and affiliation. What stays in sync afterwards is only the account and sanction state (whether you are locked, suspended or banned, the sanction type, reason category, the note shown to you, end time and appeal contact), the document versions you hold, your declared school and school-verification status, and any staff roles you hold in that Product. The student number and campus address are not provided through standing sync or event notices, and **neither are internal notes, your password, passkeys or other Products' data**. How a Product uses this data is in its own privacy policy |
 | **Recipients of school-verification data** | A Product ordinarily receives only the fact that you were verified at a school in a region (school, method, verification and expiry time). **Bulk lookups (for example showing other people's badges) and event notifications do not carry your campus address or student number.** But when you open your own school screen inside a Product, that Product calls `getSchoolStatus` and may receive your campus address, student number and request status (only for you, and only in the Product you are using). **Your student-ID photo is never given to any Product.** How a Product uses this data is described in its own privacy policy |
-| **Student-ID reviewers** | Staff holding the student-ID reviewer role. Platform administrators can see every request; reviewers scoped to a region see only requests and photos in their own regions (a request outside their scope does not exist for them, and neither do your requests in other regions). When reviewing they see your student number, photo, declared school and past requests, and other accounts that used the same student number at the same school (to detect reuse). In production every staff member must sign in with a passkey, and every viewing of a photo is logged |
+| **Student-ID reviewers** | Staff holding the student-ID reviewer role. Platform administrators can see every request; reviewers scoped to a region see only requests and photos in their own regions (a request outside their scope does not exist for them, and neither do your requests in other regions). When reviewing they see your student number, photo, declared school and past requests, and other accounts that used the same student number at the same school (to detect reuse). In production, staff cannot use the administration tools after signing in with only a password; they must use a passkey, Google, Apple or a school account. Every viewing of a photo is logged |
 | **Other users** | A Product may show other users your display name, username and avatar (not your email), depending on that Product's settings |
 | **Platform administrators and other staff** | Account data and audit records needed for operation and security, limited by role and scope (for example support staff can look up and revoke school verifications and lock ordinary accounts; auditors are read-only and cannot see student-ID photos). Staff role data is held by the Account and audit-logged |
 
@@ -118,8 +120,8 @@ Google user data is used **only** for sign-in and account data. It is not used f
 
 We **do not sell, rent or transfer** your personal data. We share it only:
 
-1. **With service providers** needed to run the Account: Cloudflare (hosting, database, human verification) and Mailjet (email delivery); visits to the CycleUni website are counted with Google Analytics (section 10A), and visits to the website and the account centre with Cloudflare Web Analytics (section 10B)
-2. **With the sign-in provider you choose**: when you sign in with Google, Apple or your school, that provider knows you signed in to the Account and handles it under its own policy
+1. **With service providers** needed to run the Account: Neon (database), Cloudflare (hosting, storage of student-ID photos, server logs, human verification) and Mailjet (email delivery); on wide screens the `/about` pages, where this policy is published, load their fonts from Google Fonts, so Google may receive your IP address and browser type; visits to the CycleUni website are counted with Google Analytics (section 10A), and visits to the website and the account centre with Cloudflare Web Analytics (section 10B)
+2. **With the sign-in provider you choose**: when you sign in with Google, Apple or your school, that provider knows you signed in to the Account and handles it under its own policy. In some browsers the sign-in page loads a Google sign-in component, so Google receives your IP address and browser information even if you do not choose to sign in with Google
 3. **When the law requires**, by law or at the request of a judicial authority
 4. **With your consent**
 
@@ -130,10 +132,12 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | Data | Kept for |
 | --- | --- |
 | Account data | As long as the account exists; after deletion, see section 7 |
-| Sessions | Up to 30 days; they expire after 7 days of inactivity |
-| One-time links (confirmation, reset) | Deleted once used or expired |
-| Pending accounts created by invitation and never signed in | Deleted after 14 days |
-| Audit records (including photo views and staff role changes; they carry your internal account id) | 365 days, then deleted automatically; deleting the account does not delete them earlier |
+| Sessions | Up to 30 days, expiring after 7 days of inactivity; deleted 1 day after they expire |
+| One-time links (confirmation, reset) | Invalid once used or expired; deleted 1 day after they expire |
+| Pending accounts created by invitation and never signed in | The Product that invited you sets the period: in UniCou it is 90 days, extended automatically while the course is still taking attendance or opening questions; 14 days when the Product sets none. Deleted after that |
+| Audit records (including photo views and staff role changes; they carry your internal account id) | 365 days, then deleted automatically; records of failed sign-ins, 30 days. Deleting the account does not delete them earlier |
+| Abuse-prevention counters (email, IP address) | At most 24 hours |
+| Server logs | As long as Cloudflare keeps them, at most 7 days |
 | Mail delivery records (message ids used to avoid duplicates) | 7 days |
 | Sanction records (type, reason category, note shown to you, start and end times, internal note) | While the account exists: kept for 2 years after the sanction ends (lifted or expired); a permanent ban with no end date is reviewed by staff at least every 2 years for whether it still needs to be kept. After the account is deleted: only the sanction skeleton (type, reason category, dates) is kept, and it is erased 1 year after the later of account deletion and the end of the sanction; free text (the note shown to you and the internal note) is cleared at deletion. Purpose: handling appeals and judging repeated breaches |
 | Self-registered accounts never confirmed and never signed in | Deleted after 14 days (with any school-verification data) |
@@ -142,6 +146,8 @@ We **do not sell, rent or transfer** your personal data. We share it only:
 | School-verification records (including campus address and student number) | Kept while valid and while the account exists. Once a verification is inactive (you unbound it, it was revoked, or it expired and was not renewed) for 90 days, a daily job clears its campus address, student number and revocation reason; the record itself (school, method, times) stays for audit. After clearing, the campus address can be verified by another account, and an expired verification can no longer be renewed with the old address, only re-verified |
 | Campus-address confirmation links | Valid for 24 hours; deleted 1 day after expiry |
 | Your declared school | As long as the account exists |
+
+Database restore backups have a period of their own, during which deleted data may still exist in a backup.
 
 ---
 
@@ -152,7 +158,7 @@ You can delete your account at any time in the account center (a recent sign-in 
 - Your email, name, username, avatar, password, sign-in methods and passkeys are removed or anonymized immediately
 - Your school-verification data (declared school, campus address, student number, student-ID requests and any remaining student-ID photo) is deleted immediately; an approved student number is released with it. Any staff roles you hold are removed as well
 - All devices are signed out
-- We notify the Products you used, and each handles your data in that Product under its own policy
+- We notify the Products you used, and each handles your data in that Product under its own policy. UniBooks currently uses a separate account, which is not deleted with this one; please delete that one in UniBooks
 - For security and audit, necessary audit records are kept for 365 days. They contain only your internal account id, the event type and the time, and no longer carry your email, name or similar data; but the account id is still the same id, so these records **are still personal data**, not anonymous, and not completely unlinkable to you
 - If your account was ever locked, suspended or banned, the sanction skeleton (type, reason category, start and end dates) is kept: deleting the account ends any sanction still in force, and the skeleton is erased 1 year after the later of account deletion and the end of the sanction; free text such as the note shown to you and the internal note is cleared when the account is deleted. These retained records are also still personal data
 - School-verification audit records contain only the school, method and request id, never the student number or full campus address, and are kept 365 days
@@ -166,7 +172,7 @@ If you signed in with Google, you can also revoke access at [myaccount.google.co
 - HTTPS everywhere
 - Passwords are stored as hashes; sensitive configuration such as client secrets is stored encrypted
 - Only a hash of the session credential is stored; sensitive actions (changing the password, adding or removing sign-in methods, deleting the account) need a recent sign-in
-- Repeated wrong passwords temporarily lock the account; administration is limited to staff, authorized by role and region scope and checked on every request, and requires a passkey in production
+- Repeated wrong passwords temporarily lock the account; administration is limited to staff, authorized by role and region scope and checked on every request, and does not accept sign-in with only a password
 - Student-ID photos are kept in private storage with no public address; only the authorized review endpoint can read them (the reviewer's region scope is checked before the photo is read), every read is audit-logged, responses are not cached, and Products cannot obtain them
 - Access to data follows the principle of least privilege
 
