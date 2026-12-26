@@ -8,8 +8,8 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "vitepress build docs && cp _headers docs/.vitepress/dist/_headers",
     "docs:preview": "vitepress preview docs",
-    "deploy": "vitepress build docs && wrangler deploy"
+    "deploy": "npm run docs:build && wrangler deploy"
   }
 }

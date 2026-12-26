@@ -1,0 +1,12 @@
+# Copied to the root of the built assets by `npm run docs:build` (Workers Static Assets reads _headers there).
+# The Markdown versions of the pages and their index, for AI agents (docs/.vitepress/agent-md.mjs). UTF-8 by name, or a
+# browser that opens one guesses the Chinese wrong. noindex: a search should land on the page, not on its copy.
+/about/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/about/*llms.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
