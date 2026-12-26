@@ -75,8 +75,24 @@ const termsEn = [
   { text: 'Terms of Service', link: '/en/terms' },
   { text: 'Privacy Policy', link: '/en/privacy' }
 ]
-const groups = [{ text: '條款與隱私權', items: terms }]
-const groupsEn = [{ text: 'Terms and privacy', items: termsEn }]
+const guide = [
+  { text: '註冊與登入', link: '/guide/sign-in' },
+  { text: '忘記密碼與無法登入', link: '/guide/forgot-password' },
+  { text: '登入方式', link: '/guide/sign-in-methods' },
+  { text: '通行密鑰與兩步驟驗證', link: '/guide/passkeys' },
+  { text: '個人資料與登入裝置', link: '/guide/profile' },
+  { text: '刪除帳號', link: '/guide/delete-account' }
+]
+const guideEn = [
+  { text: 'Creating an Account and Signing In', link: '/en/guide/sign-in' },
+  { text: 'Forgotten Password and Sign-in Problems', link: '/en/guide/forgot-password' },
+  { text: 'Sign-in Methods', link: '/en/guide/sign-in-methods' },
+  { text: 'Passkeys and Two-step Verification', link: '/en/guide/passkeys' },
+  { text: 'Your Profile and Devices', link: '/en/guide/profile' },
+  { text: 'Delete Your Account', link: '/en/guide/delete-account' }
+]
+const groups = [{ text: '帳號使用說明', items: guide }, { text: '條款與隱私權', items: terms }]
+const groupsEn = [{ text: 'Account help', items: guideEn }, { text: 'Terms and privacy', items: termsEn }]
 const sidebarFor = (list: typeof groups) =>
   Object.fromEntries(list.flatMap(({ items }) => items.map(({ link }) => [link, list])))
 
@@ -228,6 +244,7 @@ export default defineConfig({
         siteTitle: '說明中心',
         nav: [
           { text: '首頁', link: '/' },
+          groups[0],
           {
             text: '產品說明',
             items: [
@@ -235,7 +252,7 @@ export default defineConfig({
               { text: 'UniCou 說明中心', link: 'https://unicou.app/about/' }
             ]
           },
-          ...groups,
+          groups[1],
           { text: '帳號中心', link: 'https://cycleuni.com/account', target: '_self' }
         ],
         outline: { level: [2, 3], label: '本頁內容' },
@@ -264,6 +281,7 @@ export default defineConfig({
         siteTitle: 'Help Centre',
         nav: [
           { text: 'Home', link: '/en/' },
+          groupsEn[0],
           {
             text: 'Product help',
             items: [
@@ -271,7 +289,7 @@ export default defineConfig({
               { text: 'UniCou help centre', link: 'https://unicou.app/about/en/' }
             ]
           },
-          ...groupsEn,
+          groupsEn[1],
           { text: 'Account centre', link: 'https://cycleuni.com/account', target: '_self' }
         ],
         footer: {
