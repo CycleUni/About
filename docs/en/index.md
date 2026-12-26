@@ -8,7 +8,7 @@ head:
 
 hero:
   name: "CycleUni Help Centre"
-  text: "Help with your account and our products"
+  text: "Account and product help"
   tagline: "How to use the CycleUni account, UniBooks and UniCou"
   actions:
     - theme: brand
