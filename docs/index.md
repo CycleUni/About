@@ -11,7 +11,7 @@ head:
 hero:
   name: "CycleUni 說明中心"
   text: "帳號與產品的說明"
-  tagline: "CycleUni 帳號、UniBooks 與 UniCou 怎麼用，從這裡找"
+  tagline: "CycleUni 帳號、UniBooks 與 UniCou 怎麼用"
   actions:
     - theme: brand
       text: 前往帳號中心

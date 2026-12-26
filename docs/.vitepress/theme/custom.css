@@ -466,9 +466,8 @@ a.VPFeature:hover,
   color: var(--ink-soft);
 }
 
-/* Home body under the features: on paper, framed by a rule. */
+/* Home body under the features: each section already starts with the rule above its h2. */
 .VPHome .vp-doc {
-  border-top: 1px solid var(--line);
   padding-top: 8px;
 }
 

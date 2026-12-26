@@ -9,7 +9,7 @@ head:
 hero:
   name: "CycleUni Help Centre"
   text: "Help with your account and our products"
-  tagline: "How to use the CycleUni account, UniBooks and UniCou, all from here"
+  tagline: "How to use the CycleUni account, UniBooks and UniCou"
   actions:
     - theme: brand
       text: Open the account centre
