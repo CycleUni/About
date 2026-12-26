@@ -268,18 +268,19 @@ body {
 .VPNavBarTitle .logo {
   height: 32px;
   aspect-ratio: 262 / 70;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 
 .VPNavBarTitle .logo ~ span {
-  padding-left: 10px;
+  padding-left: 8px;
   border-left: 1px solid var(--line-strong);
   font-family: var(--vp-font-family-base);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 20px;
   color: var(--ink-soft);
   white-space: nowrap;
+  overflow: visible; /* on a page with a sidebar the title is only 208px wide */
 }
 
 @media (max-width: 600px) {
