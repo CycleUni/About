@@ -1,10 +1,13 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
 import { buildAgentMarkdown } from './agent-md.mjs'
 
-// CycleUni's documents, served at cycleuni.com/about (wrangler.jsonc routes). UniAuth's consent step reads terms and
-// privacy inside a frame with ?embed (the same mode as UniBooks-About and UniCou-About).
+// CycleUni's help centre, served at cycleuni.com/about (wrangler.jsonc routes), beside those of UniBooks and UniCou. It also
+// holds the CycleUni account's terms and privacy policy: UniAuth's consent step reads those two inside a frame with ?embed
+// (the same mode as UniBooks-About and UniCou-About), so their addresses and titles stay as they are.
 const SITE_ORIGIN = 'https://cycleuni.com/about'
 const BRAND = 'https://cycleuni.com/account/brand/cycleuni/'
+// The header's wordmark: the very files the official website's header shows (HomePage public/brand/), so the two never differ.
+const WORDMARK = 'https://cycleuni.com/brand/cycleuni-wordmark-transparent-'
 
 // ?theme=light|dark is the app's own appearance: stored where VitePress keeps
 // the reader's choice (its dark-mode check reads it in a build) and applied at
@@ -63,25 +66,36 @@ function agentLinks(relativePath: string): HeadConfig[] {
   ]
 }
 
-const items = [
+// The sidebar's groups, also the menus of the nav bar and the groups of llms.txt.
+const terms = [
   { text: '服務條款', link: '/terms' },
   { text: '隱私權聲明', link: '/privacy' }
 ]
-const itemsEn = [
+const termsEn = [
   { text: 'Terms of Service', link: '/en/terms' },
   { text: 'Privacy Policy', link: '/en/privacy' }
 ]
-const sidebarFor = <T>(list: T, prefix: string): Record<string, T> =>
-  Object.fromEntries(['terms', 'privacy'].map((page) => [`${prefix}/${page}`, list]))
+const groups = [{ text: '條款與隱私權', items: terms }]
+const groupsEn = [{ text: 'Terms and privacy', items: termsEn }]
+const sidebarFor = (list: typeof groups) =>
+  Object.fromEntries(list.flatMap(({ items }) => items.map(({ link }) => [link, list])))
+
+// The two documents govern the account, not this whole site: their titles and descriptions say so.
+const ACCOUNT_DOCS: Record<string, { titleTemplate: string; description: string }> = {
+  'terms.md': { titleTemplate: ':title | CycleUni 帳號', description: 'CycleUni 帳號的服務條款' },
+  'privacy.md': { titleTemplate: ':title | CycleUni 帳號', description: 'CycleUni 帳號的隱私權聲明' },
+  'en/terms.md': { titleTemplate: ':title | CycleUni Account', description: 'Terms of Service of the CycleUni Account' },
+  'en/privacy.md': { titleTemplate: ':title | CycleUni Account', description: 'Privacy Policy of the CycleUni Account' }
+}
 
 // The sidebar's groups, as the index for AI agents lists them.
 const indexGroups = (groups: { text: string; items: { link: string }[] }[]) =>
   groups.map(({ text, items }) => ({ title: text, pages: items.map(({ link }) => link.replace(/^\/(en\/)?/, '')) }))
 
 export default defineConfig({
-  title: 'CycleUni 帳號',
-  titleTemplate: ':title | CycleUni 帳號',
-  description: 'CycleUni 帳號的服務條款與隱私權聲明',
+  title: 'CycleUni 說明中心',
+  titleTemplate: ':title | CycleUni 說明中心',
+  description: 'CycleUni 帳號、UniBooks 與 UniCou 的說明，以及帳號的服務條款與隱私權聲明',
   cleanUrls: true,
   base: '/about/',
   outDir: '.vitepress/dist/about',
@@ -122,6 +136,8 @@ export default defineConfig({
     transformItems: (list) => list.filter((item) => item.url !== '' && item.url !== 'en/')
   },
 
+  transformPageData: (pageData) => ACCOUNT_DOCS[pageData.relativePath],
+
   transformHead({ pageData }) {
     return [['link', { rel: 'canonical', href: pageUrl(pageData.relativePath) }], ...agentLinks(pageData.relativePath)]
   },
@@ -136,12 +152,12 @@ export default defineConfig({
         {
           prefix: '',
           lang: 'zh-Hant-TW',
-          title: 'CycleUni 帳號',
-          summary: 'CycleUni 帳號的服務條款與隱私權聲明',
+          title: 'CycleUni 說明中心',
+          summary: 'CycleUni 帳號、UniBooks 與 UniCou 的說明，以及帳號的服務條款與隱私權聲明',
           notes: [`這份目錄給 AI 工具讀。每一頁都有 Markdown 版，文字與網頁相同；網址去掉結尾的 \`.md\` 就是網頁。English: [llms.txt](${SITE_ORIGIN}/en/llms.txt)`],
           home: '首頁',
           more: '其他',
-          groups: indexGroups([{ text: '條款', items }]),
+          groups: indexGroups(groups),
           descriptions: { terms: 'CycleUni 帳號服務條款全文' },
           links: [{
             title: '相關網站',
@@ -156,12 +172,12 @@ export default defineConfig({
         {
           prefix: 'en/',
           lang: 'en',
-          title: 'CycleUni Account',
-          summary: 'Terms of Service and Privacy Policy of the CycleUni Account',
+          title: 'CycleUni Help Centre',
+          summary: 'Help with the CycleUni account, UniBooks and UniCou, and the terms of service and privacy policy of the account',
           notes: [`This index is for AI tools. Every page has a Markdown version with the same words; leave off the \`.md\` at the end of the address for the web page. 繁體中文: [llms.txt](${SITE_ORIGIN}/llms.txt)`],
           home: 'Home',
           more: 'More',
-          groups: indexGroups([{ text: 'Terms', items: itemsEn }]),
+          groups: indexGroups(groupsEn),
           descriptions: { terms: 'The full terms of service of the CycleUni account' },
           links: [{
             title: 'Related sites',
@@ -178,8 +194,8 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { light: BRAND + 'cycleuni-icon-transparent-light.svg', dark: BRAND + 'cycleuni-icon-transparent-dark.svg', alt: '' },
-    siteTitle: 'CycleUni',
+    // The wordmark already reads "CycleUni"; siteTitle, set per language, says which of its sites this is.
+    logo: { light: WORDMARK + 'light.svg', dark: WORDMARK + 'dark.svg', alt: 'CycleUni' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/CycleUni' }],
     outline: { level: [2, 3] },
     search: {
@@ -201,7 +217,7 @@ export default defineConfig({
         }
       }
     },
-    sidebar: { ...sidebarFor(items, ''), ...sidebarFor(itemsEn, '/en') }
+    sidebar: { ...sidebarFor(groups), ...sidebarFor(groupsEn) }
   },
 
   locales: {
@@ -209,12 +225,24 @@ export default defineConfig({
       label: '繁體中文',
       lang: 'zh-TW',
       themeConfig: {
-        nav: items,
+        siteTitle: '說明中心',
+        nav: [
+          { text: '首頁', link: '/' },
+          {
+            text: '產品說明',
+            items: [
+              { text: 'UniBooks 說明中心', link: 'https://unibooks.app/about/' },
+              { text: 'UniCou 說明中心', link: 'https://unicou.app/about/' }
+            ]
+          },
+          ...groups,
+          { text: '帳號中心', link: 'https://cycleuni.com/account', target: '_self' }
+        ],
         outline: { level: [2, 3], label: '本頁內容' },
         docFooter: { prev: '上一頁', next: '下一頁' },
         footer: {
           message:
-            '© 2026 CycleUni. All rights reserved.<br><a href="/about/privacy">隱私權聲明</a> · <a href="/about/terms">服務條款</a> · <a href="https://unibooks.app/about/">UniBooks</a> · <a href="https://unicou.app/about/">UniCou</a>'
+            '© 2026 CycleUni. All rights reserved.<br><a href="https://cycleuni.com/">CycleUni 官網</a> · <a href="/about/privacy">隱私權聲明</a> · <a href="/about/terms">服務條款</a> · <a href="https://unibooks.app/about/">UniBooks</a> · <a href="https://unicou.app/about/">UniCou</a>'
         },
         notFound: { title: '找不到這一頁', quote: '網址可能打錯了，或這一頁已經移走。', linkLabel: '回到首頁', linkText: '回到首頁' },
         returnToTopLabel: '回到頂部',
@@ -229,14 +257,26 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      title: 'CycleUni Account',
-      titleTemplate: ':title | CycleUni Account',
-      description: 'Terms of Service and Privacy Policy of the CycleUni Account',
+      title: 'CycleUni Help Centre',
+      titleTemplate: ':title | CycleUni Help Centre',
+      description: 'Help with the CycleUni account, UniBooks and UniCou, and the terms of service and privacy policy of the account',
       themeConfig: {
-        nav: itemsEn,
+        siteTitle: 'Help Centre',
+        nav: [
+          { text: 'Home', link: '/en/' },
+          {
+            text: 'Product help',
+            items: [
+              { text: 'UniBooks help centre', link: 'https://unibooks.app/about/en/' },
+              { text: 'UniCou help centre', link: 'https://unicou.app/about/en/' }
+            ]
+          },
+          ...groupsEn,
+          { text: 'Account centre', link: 'https://cycleuni.com/account', target: '_self' }
+        ],
         footer: {
           message:
-            '© 2026 CycleUni. All rights reserved.<br><a href="/about/en/privacy">Privacy Policy</a> · <a href="/about/en/terms">Terms of Service</a> · <a href="https://unibooks.app/about/en/">UniBooks</a> · <a href="https://unicou.app/about/en/">UniCou</a>'
+            '© 2026 CycleUni. All rights reserved.<br><a href="https://cycleuni.com/en/">CycleUni website</a> · <a href="/about/en/privacy">Privacy Policy</a> · <a href="/about/en/terms">Terms of Service</a> · <a href="https://unibooks.app/about/en/">UniBooks</a> · <a href="https://unicou.app/about/en/">UniCou</a>'
         },
         notFound: { title: 'Page not found', quote: 'The address may be mistyped, or the page has moved.', linkLabel: 'Go home', linkText: 'Back to the home page' }
       }
