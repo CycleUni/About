@@ -1,8 +1,10 @@
 # CycleUni About
 
-CycleUni 帳號的服務條款與隱私權聲明（VitePress，繁中與英文）。架構同 UniBooks-About / UniCou-About：只有 Static Assets 的 Worker，建置到 `docs/.vitepress/dist/about/`，由 Workers Route 把 `cycleuni.com/about*` 導到這裡（`/account/*` 屬於 uniauth Worker）。
+CycleUni 說明中心（VitePress，繁中與英文）：CycleUni 帳號的說明、服務條款與隱私權聲明，以及各產品說明中心的入口。介紹 CycleUni 的內容在官網（HomePage），這裡只放連結。架構同 UniBooks-About / UniCou-About：只有 Static Assets 的 Worker，建置到 `docs/.vitepress/dist/about/`，由 Workers Route 把 `cycleuni.com/about*` 導到這裡（`/account/*` 屬於 uniauth Worker）。
 
-UniAuth 的同意畫面以 `?embed` 把 `terms` 與 `privacy` 嵌在對話框內讀取，所以頁面支援 embed 模式。
+UniAuth 的同意畫面以 `?embed` 把 `terms` 與 `privacy` 嵌在對話框內讀取，所以頁面支援 embed 模式。這兩頁的網址與標題（`服務條款 | CycleUni 帳號`）不要跟著站名改：它們規範的是帳號，標題由 `config.mts` 的 `ACCOUNT_DOCS` 固定。
+
+頁首的標準字直接用官網頁首的檔案（`cycleuni.com/brand/cycleuni-wordmark-transparent-light.svg` 與 `-dark.svg`，在 HomePage 的 `public/brand/`），高度也和官網一樣。官網改檔名時，`config.mts` 的 `WORDMARK` 要一起改。
 
 ```bash
 npm ci
@@ -15,7 +17,7 @@ npm run deploy        # 建置並 wrangler deploy
 
 ## PR 預覽
 
-每個 PR 建置完成後，Cloudflare 會在 PR 留言貼出預覽網址 `https://<分支名>.about-preview.cycleuni.com`（分支名裡的 `/` 會變成 `-`），打開後會轉到 `/about/`。`about-preview.cycleuni.com` 在 `wrangler.jsonc` 設成只給預覽用，DNS 與憑證由 Cloudflare 建立。預覽網址是公開的，`_headers` 讓這些網址帶 `noindex`，不會進搜尋結果。改 `routes` 要合併到 `main` 並部署後才生效。
+每個 PR 的最新版本在 `https://<分支名>.about-preview.cycleuni.com`（分支名裡的 `/` 會變成 `-`），打開後會轉到 `/about/`。Cloudflare 在 PR 留言貼出的是單次 commit 的網址，之後再推送也不會變。`about-preview.cycleuni.com` 在 `wrangler.jsonc` 設成只給預覽用，DNS 與憑證由 Cloudflare 建立。預覽網址是公開的，`_headers` 讓這些網址帶 `noindex`，不會進搜尋結果。改 `routes` 要合併到 `main` 並部署後才生效。
 
 ## 給 AI 工具讀的 Markdown
 
