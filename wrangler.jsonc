@@ -16,6 +16,11 @@
   "routes": [
     // No slash before the "*": a route is matched with the query, so "/about"
     // and "/about/*" both miss /about?x=1 and the official website answers it with a 404.
-    { "pattern": "cycleuni.com/about*", "zone_name": "cycleuni.com" }
+    { "pattern": "cycleuni.com/about*", "zone_name": "cycleuni.com" },
+    // Previews only ("enabled": false keeps the live site off this name): each
+    // pull request is at <branch>.about-preview.cycleuni.com/about/. Cloudflare creates
+    // the wildcard DNS record and certificate. _headers keeps these addresses out of
+    // search results, _redirects sends their root to /about/.
+    { "pattern": "about-preview.cycleuni.com", "custom_domain": true, "previews_enabled": true, "enabled": false }
   ]
 }

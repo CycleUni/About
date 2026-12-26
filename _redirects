@@ -1,0 +1,4 @@
+# Copied to the root of the built assets by `npm run docs:build`, like _headers. Only pull-request previews see this: the link
+# Cloudflare posts on a pull request opens the root of the preview host, and the pages are under /about/. On cycleuni.com the
+# route covers /about* alone, so "/" never reaches this Worker.
+/ /about/ 302
