@@ -13,6 +13,8 @@ npm run docs:build    # 建置
 npm run deploy        # 建置並 wrangler deploy
 ```
 
+帳號使用說明在 `docs/guide/` 與 `docs/en/guide/`，步驟、按鈕名稱與期限取自 UniAuth 的程式（`web/src/i18n/`、`web/src/scripts/`、`api/src/services/`、`api/src/mail/locales.ts`）。那邊改了畫面文字或規則時，這裡要一起改；新的頁面加進 `config.mts` 的 `guide` 與 `guideEn`。語氣照 HomePage 的 `docs/tone.md`。
+
 改了條款或隱私權聲明的內容時，更新文件開頭的「最後更新日期」，並在 UniAuth 工作人員後台發布新版本（`terms.cycleuni`），讓所有人重新同意。
 
 ## PR 預覽

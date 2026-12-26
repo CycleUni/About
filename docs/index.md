@@ -14,6 +14,9 @@ hero:
   tagline: "CycleUni 帳號、UniBooks 與 UniCou 怎麼用"
   actions:
     - theme: brand
+      text: 帳號使用說明
+      link: /guide/sign-in
+    - theme: alt
       text: 前往帳號中心
       link: https://cycleuni.com/account
       target: _self
@@ -23,10 +26,9 @@ hero:
       target: _self
 features:
   - title: CycleUni 帳號
-    details: 登入 UniCou 用的帳號。登入方式、個人資料與登入過的裝置，都在帳號中心管理
-    link: https://cycleuni.com/account
-    target: _self
-    linkText: 帳號中心
+    details: 登入 UniCou 用的帳號。註冊、登入、通行密鑰、個人資料與刪除帳號
+    link: /guide/sign-in
+    linkText: 帳號使用說明
   - title: UniBooks
     details: 台灣大專院校二手教科書 ISBN 搜尋與媒合平台，目前使用另外的帳號
     link: https://unibooks.app/about/
@@ -36,6 +38,15 @@ features:
     link: https://unicou.app/about/
     linkText: UniCou 說明中心
 ---
+
+## 帳號使用說明
+
+- [註冊與登入](/guide/sign-in)：建立帳號、登入，沒收到確認信時怎麼做
+- [忘記密碼與無法登入](/guide/forgot-password)：重設密碼，登入時看到的訊息
+- [登入方式](/guide/sign-in-methods)：密碼、連結 Google 與 Apple
+- [通行密鑰與兩步驟驗證](/guide/passkeys)：新增、使用與移除
+- [個人資料與登入裝置](/guide/profile)：姓名、大頭貼、Email，登出其他裝置
+- [刪除帳號](/guide/delete-account)：步驟，會刪除與保留的資料
 
 ## 條款與隱私權
 
